@@ -1,6 +1,6 @@
 # React Frontend Interview Lab
 
-Laboratório executável para estudar as três vagas frontend da VAAS e revisar os conceitos do guia `guia-estudo-fullstack-python-react.pdf`.
+Laboratório executável para estudar vagas e revisar os conceitos do guia `guia-estudo-fullstack-python-react.pdf`.
 
 O projeto mostra uma plataforma mínima de configuração e observação de agentes de IA. O objetivo não é reproduzir a plataforma real, e sim concentrar exemplos didáticos executáveis:
 
