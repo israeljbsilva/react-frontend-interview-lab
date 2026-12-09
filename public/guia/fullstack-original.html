@@ -1,0 +1,1499 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Guia de Estudo — Full Stack Python + React</title>
+<style>
+@page{size:A4;margin:16mm 15mm 18mm}
+*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;color:#202b36;line-height:1.42;font-size:10.2pt}
+h1,h2,h3,h4{color:#123e5c;page-break-after:avoid}h1{font-size:29pt;margin:0 0 10px}
+h2{font-size:18pt;border-bottom:2px solid #19758d;padding-bottom:4px;margin-top:26px}
+h3{font-size:13pt;margin-top:18px}h4{font-size:11pt;margin-top:14px}
+p{margin:7px 0}li{margin:3px 0}code{font-family:Menlo,Consolas,monospace;font-size:9pt;background:#eef3f7;padding:1px 3px;border-radius:3px}
+pre{background:#10202f;color:#edf6fb;padding:11px 13px;border-radius:5px;white-space:pre-wrap;font:8.2pt/1.42 Menlo,Consolas,monospace;page-break-inside:avoid}
+table{width:100%;border-collapse:collapse;margin:10px 0 14px;page-break-inside:avoid}
+th{background:#19758d;color:#fff;text-align:left}th,td{border:1px solid #cbd5e1;padding:6px 7px;vertical-align:top}
+tr:nth-child(even) td{background:#f7fafc}.cover{min-height:245mm;display:flex;flex-direction:column;justify-content:center;page-break-after:always}
+.eyebrow{color:#19758d;font-weight:bold;letter-spacing:1px;text-transform:uppercase}.subtitle{font-size:15pt;color:#475569;max-width:650px}
+.meta{margin-top:35px;color:#64748b}.callout{border-left:4px solid #19758d;background:#eef7fa;padding:9px 12px;margin:10px 0;page-break-inside:avoid}
+.warning{border-left-color:#c47b16;background:#fff8e8}.answer{border-left-color:#2f855a;background:#f0fff4}.diagram{background:#f5f7fa;border:1px solid #d7e0e8;padding:10px;font-family:Menlo,Consolas,monospace;white-space:pre-wrap;font-size:8.5pt;page-break-inside:avoid}
+.small{font-size:9pt;color:#52606d}.pagebreak{page-break-before:always}.toc a{color:#19758d;text-decoration:none}
+@media screen and (prefers-color-scheme: dark) { html, body { background:#251f31; color:#eee8f5 } h1,h2,h3,h4,a { color:#dbc4fc } body :is(.cover,.answer,.diagram,.box,code,td,tr:nth-child(even) td) { background:#32293f; color:#eee8f5 } }
+</style>
+</head>
+<body>
+
+<section class="cover">
+<div class="eyebrow">Guia de preparação para entrevista técnica</div>
+<h1>Full Stack Python + React</h1>
+<p class="subtitle">Fundamentos de frontend, backend, dados, mensageria, sistemas distribuídos, IA aplicada e respostas práticas para entrevistas de arquitetura.</p>
+<p class="subtitle">Construído para a vaga de Desenvolvedor Full Stack Python/React Sênior e baseado na experiência de Israel com Python, FastAPI/Django, Angular, React, PostgreSQL, Kafka, Kinesis, Redis, MQTT, Docker, CI/CD e IA.</p>
+<p class="meta"><strong>Israel Silva</strong><br>Material de estudo — outubro de 2026</p>
+</section>
+
+<h2>Como usar este guia</h2>
+<p>Não decore frases isoladas. Explique uma tecnologia sempre nesta ordem:</p>
+<div class="diagram">requisito → decisão → motivo → risco → como validar</div>
+<p>Em uma entrevista sênior, o arquiteto quer saber como você raciocina quando há volume, falha, concorrência, custo e mudança de requisito.</p>
+<h3>Mapa de estudo</h3>
+<ol>
+<li>Frontend: navegador, HTML, CSS, JavaScript, DOM, eventos e binding.</li>
+<li>React e Angular: componentes, estado, hooks, formulários e renderização.</li>
+<li>Build: bundlers, lazy loading, tree shaking, cache, CDN e imagens.</li>
+<li>Python: APIs, async, threads, processos e processamento de arquivos.</li>
+<li>PostgreSQL: modelagem, índices, transações e concorrência.</li>
+<li>Mensageria: Celery, Kafka, Kinesis, Redis Streams, retry e idempotência.</li>
+<li>Saga, orquestração, cache compartilhado, múltiplos pods e KEDA.</li>
+<li>Azure DevOps, observabilidade, LLMs, evals e Spec-Driven Development.</li>
+</ol>
+
+<h2 id="cap-1">1. Como se apresentar</h2>
+<p>Seu currículo registra atuação full stack, APIs Python, Angular/React, pipelines assíncronos, Kinesis, Redis, MQTT, PostgreSQL, Docker, CI/CD, observabilidade e integração de LLMs.</p>
+<div class="answer"><strong>Apresentação sugerida:</strong><br>“Sou engenheiro de software full stack sênior, com forte atuação em Python no backend e experiência prática em Angular e React no frontend. Trabalhei com APIs, PostgreSQL, processamento assíncrono e arquiteturas orientadas a eventos. No Spotlight, participei de um pipeline que recebe eventos via MQTT e AWS IoT, processa dados em Kinesis, calcula fatos de domínio e materializa o estado atual em Redis. Também construí interfaces com filtros, formulários, mapas, streaming e testes. Atuo de ponta a ponta: requisito, design, implementação, testes, deploy, observabilidade e sustentação.”</div>
+<p>Não diga apenas “usei React” ou “usei Kafka”. Diga o problema, a responsabilidade do componente, o volume, as falhas tratadas e o resultado.</p>
+
+<h2 id="cap-2">2. Frontend: o navegador</h2>
+<h3>2.1 HTML, DOM e tela</h3>
+<p>HTML é o documento estruturado que você escreve. O navegador interpreta esse texto e cria o DOM, ou Document Object Model, uma árvore de objetos em memória.</p>
+<pre>&lt;main&gt;
+  &lt;h1&gt;Pedidos&lt;/h1&gt;
+  &lt;button&gt;Salvar&lt;/button&gt;
+&lt;/main&gt;</pre>
+<div class="diagram">document
+└── main
+    ├── h1
+    └── button</div>
+<p>O HTML inicial é a fonte do documento. O DOM é a representação viva. JavaScript, React e Angular podem alterá-lo, e o navegador redesenha a tela.</p>
+<div class="answer"><strong>Resposta:</strong> “DOM é a representação em memória do documento HTML como uma árvore de nós. O navegador cria essa árvore, e JavaScript ou bibliotecas como React podem atualizá-la conforme o estado da aplicação muda.”</div>
+
+<h3>2.2 HTML semântico</h3>
+<table><tr><th>Elemento</th><th>Uso</th></tr>
+<tr><td><code>main</code></td><td>conteúdo principal</td></tr>
+<tr><td><code>nav</code></td><td>navegação</td></tr>
+<tr><td><code>form</code></td><td>entrada e envio de dados</td></tr>
+<tr><td><code>button</code></td><td>ação executável com teclado e comportamento nativo</td></tr>
+<tr><td><code>a</code></td><td>navegação para outro endereço</td></tr>
+<tr><td><code>label</code></td><td>nome associado a um campo</td></tr></table>
+<p>Tags semânticas ajudam acessibilidade, SEO, navegação por teclado e manutenção. Uma <code>div</code> com clique não substitui automaticamente um botão.</p>
+
+<h3>2.3 CSS e layout</h3>
+<p>CSS controla aparência e posicionamento. O modelo de caixa possui conteúdo, padding, border e margin.</p>
+<pre>.card {
+  width: 320px;
+  padding: 16px;
+  border: 1px solid #ddd;
+  margin: 8px;
+}</pre>
+<p>Flexbox organiza uma dimensão; Grid organiza duas dimensões.</p>
+<pre>.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}</pre>
+<p>Responsividade adapta o layout ao dispositivo. Acessibilidade exige contraste, foco visível, teclado, labels e não depender apenas de cor.</p>
+
+<h3>2.4 Como o navegador desenha</h3>
+<div class="diagram">HTML → DOM
+CSS  → CSSOM
+DOM + CSSOM → Render Tree
+Render Tree → Layout → Paint → Composite</div>
+<ul>
+<li><strong>Layout:</strong> calcula tamanhos e posições.</li>
+<li><strong>Paint:</strong> desenha texto, cor, borda e imagens.</li>
+<li><strong>Composite:</strong> combina camadas para exibir pixels.</li>
+</ul>
+<p>JavaScript pesado bloqueia a thread principal e pode atrasar clique, digitação e animação. Imagens sem dimensões podem causar layout shift.</p>
+
+<h2 id="cap-3">3. JavaScript, eventos e binding</h2>
+<h3>3.1 O navegador dispara eventos?</h3>
+<p>Sim. O navegador já conhece <code>click</code>, <code>input</code>, <code>change</code>, <code>submit</code>, <code>keydown</code>, <code>focus</code>, <code>blur</code>, <code>scroll</code> e <code>load</code>. Você implementa o listener: o que fazer quando o evento ocorrer.</p>
+<pre>&lt;input id="name" /&gt;
+&lt;button id="save" disabled&gt;Salvar&lt;/button&gt;
+
+&lt;script&gt;
+const input = document.querySelector('#name');
+const button = document.querySelector('#save');
+
+input.addEventListener('input', (event) =&gt; {
+  button.disabled = event.target.value.trim().length &lt; 3;
+});
+&lt;/script&gt;</pre>
+<div class="diagram">usuário digita
+  ↓
+navegador atualiza o input
+  ↓
+navegador dispara input
+  ↓
+listener é chamado
+  ↓
+seu código altera estado ou DOM</div>
+<p>Isso é um sistema de eventos local do navegador. Não é Kafka: não há retenção, consumer group, replay distribuído ou persistência normal.</p>
+
+<h3>3.2 Propagação</h3>
+<p>O evento passa por captura, alvo e bubbling. Um clique em um botão dentro de uma div pode também acionar o listener da div.</p>
+<pre>&lt;div onClick={() =&gt; console.log('div')}&gt;
+  &lt;button onClick={(event) =&gt; {
+    event.stopPropagation();
+    console.log('button');
+  }}&gt;Salvar&lt;/button&gt;
+&lt;/div&gt;</pre>
+
+<h3>3.3 Binding</h3>
+<p>Binding é a ligação entre valor, propriedade e evento.</p>
+<table><tr><th>Necessidade</th><th>React</th><th>Angular</th></tr>
+<tr><td>evento</td><td><code>onClick={save}</code></td><td><code>(click)="save()"</code></td></tr>
+<tr><td>propriedade</td><td><code>disabled={!valid}</code></td><td><code>[disabled]="!valid"</code></td></tr>
+<tr><td>classe</td><td><code>className={error ? 'error' : ''}</code></td><td><code>[class.error]="error"</code></td></tr>
+<tr><td>campo controlado</td><td><code>value</code> + <code>onChange</code></td><td><code>[(ngModel)]</code> ou Reactive Forms</td></tr></table>
+<p>Use event binding para reagir a interação; property binding para refletir estado na interface; class/style binding para aparência; binding de formulário quando o valor deve circular entre estado e campo.</p>
+
+<h3>3.4 One-way e two-way</h3>
+<p>One-way significa que o estado desce para os filhos e a intenção de mudança sobe por callback.</p>
+<pre>function Parent() {
+  const [selectedId, setSelectedId] = useState('');
+
+  return (
+    &lt;OrderTable
+      selectedId={selectedId}
+      onSelect={setSelectedId}
+    /&gt;
+  );
+}</pre>
+<div class="diagram">estado do pai
+  ↓ props
+filho exibe
+  ↓ callback
+pai atualiza estado</div>
+<p>Em uma tela de aprovação, a tabela não aprova diretamente. Ela emite <code>onApprove(orderId)</code> e o componente dono chama a API.</p>
+<p>Two-way binding liga estado → input e input → estado em uma abstração. Angular:</p>
+<pre>&lt;input [(ngModel)]="name"&gt;
+&lt;p&gt;{{ name }}&lt;/p&gt;</pre>
+<p>React explicita as duas direções:</p>
+<pre>const [name, setName] = useState('');
+
+&lt;input
+  value={name}
+  onChange={(event) =&gt; setName(event.target.value)}
+/&gt;</pre>
+<p>Use ligação controlada para formulário com validação e regras dependentes. Use fluxo unidirecional explícito para comunicação entre componentes.</p>
+
+<h3>3.5 Formulário de três caracteres</h3>
+<pre>function NameForm() {
+  const [name, setName] = useState('');
+  const canSubmit = name.trim().length &gt;= 3;
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    if (!canSubmit) return;
+    // chamar API
+  }
+
+  return (
+    &lt;form onSubmit={handleSubmit}&gt;
+      &lt;label htmlFor="name"&gt;Nome&lt;/label&gt;
+      &lt;input
+        id="name"
+        value={name}
+        onChange={(event) =&gt; setName(event.target.value)}
+      /&gt;
+      &lt;button disabled={!canSubmit}&gt;Salvar&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}</pre>
+
+<h2 id="cap-4">4. Angular e React</h2>
+<h3>4.1 Framework versus biblioteca</h3>
+<p>Angular é um framework integrado e opinativo: routing, forms, HTTP, DI, CLI, templates, diretivas, change detection e RxJS fazem parte do ecossistema principal.</p>
+<p>React é uma biblioteca de UI. O projeto escolhe router, cliente HTTP, solução de estado, build e formulários. Isso dá liberdade, mas exige decisões.</p>
+<div class="answer"><strong>Resposta:</strong> “Angular se aproxima de um framework completo como Django. React é uma biblioteca de interface que, combinada ao ecossistema, forma uma aplicação completa. A analogia com FastAPI ajuda na composição, mas são camadas diferentes.”</div>
+
+<h3>4.2 Ciclo React</h3>
+<pre>function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;button onClick={() =&gt; setCount((value) =&gt; value + 1)}&gt;
+      {count}
+    &lt;/button&gt;
+  );
+}</pre>
+<p>Quando o state muda, React executa novamente o componente, produz novo JSX, compara com o resultado anterior e aplica somente alterações necessárias ao DOM.</p>
+
+<h3>4.3 Reactive Forms Angular</h3>
+<pre>this.form = this.fb.group({
+  name: ['', [Validators.required]],
+  host: ['', [Validators.required]],
+  tls_required: [false]
+});</pre>
+<pre>&lt;form (ngSubmit)="save()" [formGroup]="form"&gt;
+  &lt;input formControlName="name" /&gt;
+  &lt;input formControlName="host" /&gt;
+  &lt;button [disabled]="form.invalid"&gt;Salvar&lt;/button&gt;
+&lt;/form&gt;</pre>
+<p>No seu projeto Angular, <code>FormGroup</code> representa o formulário, <code>formControlName</code> conecta campos e <code>ngSubmit</code> trata envio.</p>
+
+<h3>4.4 Hooks e equivalentes</h3>
+<table><tr><th>React</th><th>Angular</th></tr>
+<tr><td><code>useState</code></td><td>propriedade, signal ou service</td></tr>
+<tr><td><code>useEffect</code></td><td><code>ngOnInit</code>, <code>ngOnDestroy</code>, effect ou subscription</td></tr>
+<tr><td><code>useRef</code></td><td><code>ViewChild</code></td></tr>
+<tr><td><code>useContext</code></td><td>Dependency Injection</td></tr>
+<tr><td><code>useMemo</code></td><td>computed, pipe puro ou derivação</td></tr>
+<tr><td>props</td><td><code>@Input</code></td></tr>
+<tr><td>callback</td><td><code>@Output</code></td></tr></table>
+<p>Angular não possui hooks React iguais, mas possui lifecycle hooks, RxJS, services, DI, signals, computed e effects.</p>
+
+<h2 id="cap-5">5. Hooks React com exemplos reais</h2>
+<h3><code>useState</code></h3>
+<p>No seu <code>RideReviewPage</code>, estados representam eventos, rides, seleção, filtros, loading, erro e formulários:</p>
+<pre>const [events, setEvents] = useState&lt;RideEventRead[]&gt;([]);
+const [selectedRide, setSelectedRide] = useState&lt;RideRead | null&gt;(null);
+const [isLoading, setIsLoading] = useState(true);
+const [error, setError] = useState('');</pre>
+<div class="answer">“Uso useState para estado de interação e dados da tela. A alteração de state agenda nova renderização, e a UI é recalculada a partir dele.”</div>
+
+<h3><code>useEffect</code></h3>
+<pre>useEffect(() =&gt; {
+  void loadEvents();
+}, [loadEvents]);
+
+useEffect(() =&gt; {
+  void loadRides(selectedEventId);
+}, [loadRides, selectedEventId]);</pre>
+<p>Use para sincronizar com API, websocket, timer, listener ou DOM. Não use para criar estado derivado que pode ser calculado durante renderização.</p>
+
+<h3><code>useMemo</code></h3>
+<pre>const filteredRides = useMemo(() =&gt; {
+  return rides.filter((ride) =&gt; matchesFilters(ride, query, status));
+}, [rides, query, status]);</pre>
+<p>No seu código, <code>filteredRides</code>, grupos filtrados e mapas derivados são exemplos de valores calculados a partir de outros estados.</p>
+
+<h3><code>useCallback</code></h3>
+<pre>const handleReportsChange = useCallback((sessionId, reports) =&gt; {
+  setReportsBySessionId((current) =&gt; ({
+    ...current,
+    [sessionId]: reports
+  }));
+}, []);</pre>
+<p>Use quando a identidade da função importar para componentes filhos memoizados ou dependências de effects.</p>
+
+<h3><code>useRef</code></h3>
+<pre>const inputRef = useRef&lt;HTMLInputElement&gt;(null);
+
+function focusSearch() {
+  inputRef.current?.focus();
+}</pre>
+<p>Também pode guardar contador de requisição, timer ou valor anterior sem causar renderização.</p>
+
+<h2 id="cap-6">6. Bundlers e performance</h2>
+<h3>6.1 Build</h3>
+<p>Bundler analisa imports, transforma TypeScript/JSX, processa CSS/assets e gera os arquivos de produção. Ele não envia a pasta inteira de <code>node_modules</code>.</p>
+<div class="diagram">src/main.tsx
+  ↓ grafo de imports
+bundler
+  ↓
+dist/index.html
+dist/assets/app-abc123.js
+dist/assets/styles-def456.css</div>
+<p>No seu React, <code>tsc -b &amp;&amp; vite build</code> verifica TypeScript e gera assets. No Angular, <code>ng build --configuration production</code> usa as configurações de produção do <code>angular.json</code>.</p>
+
+<h3>6.2 Tree shaking</h3>
+<p>Remove exports não utilizados. Funciona melhor com módulos ES.</p>
+<pre>import { format } from 'date-fns';</pre>
+<p>Imports amplos, CommonJS, efeitos colaterais e bibliotecas não tree-shakeable podem aumentar o bundle. Vite usa Rollup no build de produção; Webpack também faz tree shaking. Angular CLI abstrai o builder.</p>
+
+<h3>6.3 Minificação e code splitting</h3>
+<p>Minificação reduz espaços, comentários, nomes e código inalcançável. Code splitting divide o bundle em chunks.</p>
+<pre>const ReportsPage = lazy(() =&gt; import('./ReportsPage'));</pre>
+<p>O dashboard pode carregar primeiro somente seu shell. Relatórios, mapas e editores são baixados quando acessados. Isso é lazy loading e é configurável por imports dinâmicos e rotas lazy.</p>
+
+<h3>6.4 Cache e CDN</h3>
+<p>Cache do navegador guarda JS/CSS conforme <code>Cache-Control</code>. Hashes nos nomes permitem cache longo sem confundir versões.</p>
+<p>CDN é uma rede de servidores próximos dos usuários que entrega arquivos estáticos. Lazy loading reduz o que baixar; CDN reduz a distância e a latência.</p>
+
+<h3>6.5 Imagens e renderização</h3>
+<pre>&lt;img
+  src="animal.webp"
+  width="800"
+  height="600"
+  loading="lazy"
+  alt="Animal no campo"
+/&gt;</pre>
+<p>Use WebP/AVIF, compressão, dimensões corretas, <code>srcset</code>, lazy loading, CDN e espaço reservado. No seu React, uma imagem grande como <code>src/assets/images/wolf.png</code> deve ser adequada ao tamanho real de exibição.</p>
+<p>Para renderização lenta, meça com DevTools e React Profiler. Investigue bundle inicial, lista grande, requests duplicados, imagens, cálculo pesado e componentes que renderizam sem necessidade.</p>
+
+<h3>6.6 Testes e harness</h3>
+<p>Karma é test runner; Jasmine é framework de testes; harness é a infraestrutura de suporte para montar componentes, fornecer dependências, simular APIs e interagir com a interface. No Angular você usa Karma/Jasmine. No React seu Vite usa Vitest, jsdom e Testing Library.</p>
+
+<h2 id="cap-7">7. Python backend</h2>
+<h3>7.1 Camadas</h3>
+<table><tr><th>Camada</th><th>Responsabilidade</th></tr>
+<tr><td>endpoint/controller</td><td>HTTP, autenticação, serialização</td></tr>
+<tr><td>caso de uso</td><td>coordenação da operação</td></tr>
+<tr><td>domínio</td><td>regras de negócio</td></tr>
+<tr><td>infraestrutura</td><td>banco, fila, storage e serviços externos</td></tr></table>
+
+<h3>7.2 Concorrência, paralelismo e I/O</h3>
+<table><tr><th>Conceito</th><th>Uso</th></tr>
+<tr><td>concorrência</td><td>várias tarefas em progresso</td></tr>
+<tr><td>paralelismo</td><td>trabalho simultâneo</td></tr>
+<tr><td>thread</td><td>linha de execução com memória compartilhada; útil para I/O bloqueante</td></tr>
+<tr><td>processo</td><td>memória separada; útil para CPU e isolamento</td></tr>
+<tr><td>async/await</td><td>cooperação em event loop para I/O</td></tr></table>
+<p>No CPython tradicional, o GIL limita bytecode Python executado simultaneamente por threads. Threads ainda ajudam quando há espera de rede/disco. Para CPU pesado, use processos ou workers.</p>
+<pre>async def load_customer(client, customer_id):
+    response = await client.get(f'/customers/{customer_id}')
+    return response.json()</pre>
+<p>Declare <code>async</code> apenas quando as bibliotecas chamadas também forem assíncronas ou o bloqueio estiver isolado.</p>
+
+<h3>7.3 Threads e processos</h3>
+<pre>from concurrent.futures import ThreadPoolExecutor
+
+with ThreadPoolExecutor(max_workers=5) as executor:
+    results = list(executor.map(download, urls))</pre>
+<p>Threads compartilham memória e podem disputar estado. Processos exigem comunicação entre memórias, mas aproveitam múltiplos núcleos para CPU.</p>
+
+<h3>7.4 APIs REST</h3>
+<p>Conheça GET, POST, PUT, PATCH, DELETE, status HTTP, autenticação versus autorização, idempotência, paginação, contratos versionados, validação, timeout e respostas de erro.</p>
+<pre>POST /imports
+→ 202 Accepted
+Location: /imports/abc123
+
+GET /imports/abc123
+→ { "status": "processing" }</pre>
+<p>Uma operação longa deve frequentemente retornar <code>202</code> e ser processada em background.</p>
+
+<h3>7.5 Arquivos grandes</h3>
+<p>Armazene em S3/Blob Storage, registre job, publique mensagem, processe em chunks, salve progresso, permita retry/reprocessamento e exponha status ao frontend. Não carregue 10 GB inteiros na memória de um request.</p>
+
+<h2 id="cap-8">8. PostgreSQL</h2>
+<h3>8.1 Modelagem e constraints</h3>
+<p>Modele a partir do domínio e das consultas. Use foreign keys, unique, check e not null para proteger invariantes.</p>
+<pre>CREATE TABLE payments (
+  id uuid PRIMARY KEY,
+  order_id uuid NOT NULL,
+  operation_key text NOT NULL,
+  status text NOT NULL,
+  UNIQUE(order_id, operation_key)
+);</pre>
+<p>A constraint única ajuda a tornar uma operação de pagamento idempotente.</p>
+
+<h3>8.2 Índices e EXPLAIN</h3>
+<pre>SELECT id, status, created_at
+FROM orders
+WHERE customer_id = 42
+ORDER BY created_at DESC
+LIMIT 20;</pre>
+<p>Um índice candidato seria <code>(customer_id, created_at DESC)</code>. Confirme com <code>EXPLAIN</code>/<code>EXPLAIN ANALYZE</code>, cardinalidade, plano real, bloqueios, N+1 e saturação do pool. Índice acelera leituras, mas aumenta custo de escrita.</p>
+
+<h3>8.3 Transações e concorrência</h3>
+<p>Use transações para alterações que precisam ser confirmadas juntas. Mantenha-as curtas e não segure lock enquanto chama API externa.</p>
+<pre>BEGIN
+  UPDATE inventory
+  SET available = available - 1
+  WHERE sku = 'ABC' AND available &gt; 0;
+COMMIT</pre>
+<p>Use estratégia otimista com versão ou pessimista com lock conforme o domínio. Race condition ocorre quando dois processos leem o mesmo valor antigo e sobrescrevem o trabalho um do outro.</p>
+
+<h2 id="cap-9">9. Filas e mensageria</h2>
+<h3>9.1 Background jobs</h3>
+<div class="diagram">API → grava job → publica mensagem → worker processa → salva status
+                 ↓
+          frontend consulta/recebe atualização</div>
+<p>Celery pode usar Redis ou RabbitMQ como broker e executar tasks em workers. A tarefa deve ser idempotente, possuir timeout, retry limitado e estado observável.</p>
+
+<h3>9.2 Kafka, Kinesis e Redis Streams</h3>
+<table><tr><th>Tecnologia</th><th>Conceito</th></tr>
+<tr><td>Kafka</td><td>log distribuído, partições, retenção, consumer groups e alto throughput</td></tr>
+<tr><td>Kinesis</td><td>stream gerenciado AWS, shards, retenção e consumidores</td></tr>
+<tr><td>Redis Streams</td><td>stream no Redis, consumer groups, PEL e ACK</td></tr>
+<tr><td>Celery/RabbitMQ</td><td>tarefas, filas de trabalho, ACK, retry e roteamento</td></tr></table>
+<p>O broker transporta eventos. O consumidor implementa a regra, idempotência e tratamento de falhas.</p>
+
+<h3>9.3 Seu pipeline Spotlight</h3>
+<div class="diagram">BLE/tag
+  ↓ MQTT
+AWS IoT Topic Rule
+  ↓ Kinesis raw-gateway-batches
+Normalizer
+  ↓ Kinesis tag-observations
+Facts: presença e atribuição
+  ↓ Redis facts:current_state:{group_id}:{tag_mac}
+API: current_state + catálogos + PostgreSQL
+  ↓ reader, place, zone, last_seen</div>
+<p>Normalizer resolve formatos e produz contrato canônico. Facts resolve semântica e calcula estado. Redis materializa uma read model rápida. A API enriquece; não recalcula todo o histórico.</p>
+<p>O checkpoint deve avançar somente depois do processamento e das escritas necessárias. Se falhar antes, haverá reprocessamento; a escrita deve ser idempotente.</p>
+
+<h2 id="cap-10">10. Idempotência, retry e concorrência</h2>
+<p>Uma operação idempotente pode ser repetida sem criar efeito adicional indevido.</p>
+<pre>process(message_id):
+  if already_processed(message_id):
+      return
+  apply_business_change()
+  record_processed(message_id)</pre>
+<p>Quando possível, a alteração de negócio e o registro de processamento devem ocorrer na mesma transação. Retry usa limite, exponential backoff, jitter e classificação de erros. Payload inválido deve ir para DLQ, não para retry infinito.</p>
+<p>Inclua <code>message_id</code>, <code>correlation_id</code>, <code>saga_id</code>, timestamp e sequence number nas mensagens críticas.</p>
+
+<h2 id="cap-11">11. Saga em e-commerce</h2>
+<h3>11.1 Fluxo</h3>
+<div class="diagram">OrderCreated
+    ↓
+ReserveStock
+    ↓ StockReserved
+AuthorizePayment
+    ↓ PaymentAuthorized
+ConfirmOrder
+    ↓
+CreateShipment
+    ↓
+OrderCompleted</div>
+<p>Se pagamento falhar:</p>
+<div class="diagram">PaymentFailed → ReleaseStock → OrderCancelled</div>
+<p>Saga não faz rollback global. Ela executa transações locais e compensações.</p>
+
+<h3>11.2 Orquestração</h3>
+<p>Um orquestrador persiste estado, envia comandos, aguarda eventos, faz retry, controla timeout e executa compensações. É adequado para fluxos complexos, mas precisa de alta disponibilidade e não pode ser um estado apenas em memória.</p>
+
+<h3>11.3 Coreografia</h3>
+<p>Serviços reagem a eventos sem controlador central. É adequada para fluxos simples, mas dificulta enxergar o fluxo completo, rastrear falhas e evitar ciclos.</p>
+<div class="answer"><strong>Resposta:</strong> “Para pedido, estoque, pagamento e entrega, eu avaliaria uma Saga orquestrada por causa da sequência, compensações e timeout. Usaria outbox para não perder eventos, idempotência para reentrega, correlation ID para rastrear e DLQ para falhas que precisam de intervenção.”</div>
+
+<h2 id="cap-12">12. Redis e múltiplos pods</h2>
+<h3>12.1 Redis compartilhado</h3>
+<div class="diagram">API pod 1 ─┐
+API pod 2 ─┼── Redis gerenciado/cluster
+API pod 3 ─┘</div>
+<p>Todos os pods enxergam o mesmo keyspace. Essa é a configuração normal para cache e estado compartilhado.</p>
+
+<h3>12.2 Redis diferente por pod</h3>
+<div class="diagram">API pod 1 → Redis 1
+API pod 2 → Redis 2
+API pod 3 → Redis 3</div>
+<p>São caches diferentes. Um valor gravado em Redis 1 não aparece automaticamente em Redis 2. Isso cria misses, inconsistência e perda ao reiniciar pods.</p>
+
+<h3>12.3 Escritas simultâneas</h3>
+<p>Mesmo com Redis compartilhado, dois pods podem atualizar a mesma chave. Use operações atômicas, Lua, versionamento ou compare-and-set.</p>
+<pre>if incoming.sequence &gt; stored.sequence:
+    update_current_state()
+else:
+    ignore_outdated_event()</pre>
+<p>Para o current state do Spotlight, timestamp ou sequence number impede que uma observação atrasada sobrescreva uma mais nova.</p>
+
+<h3>12.4 Cache-aside</h3>
+<div class="diagram">1. ler Redis
+2. hit? retornar
+3. miss? ler PostgreSQL
+4. gravar Redis com TTL
+5. retornar</div>
+<p>Cuide de cache stampede, TTL, invalidação, locks, jitter e dados sensíveis. Diferencie cache descartável de read model de domínio: uma read model precisa de reconstrução e regras de ordenação.</p>
+
+<h2 id="cap-13">13. API com milhares de requisições</h2>
+<div class="diagram">Cliente
+  ↓
+CDN/API Management/Load Balancer
+  ↓
+API stateless replicas
+  ↓
+Redis/PostgreSQL/serviços externos
+  ↓
+filas para trabalho demorado</div>
+<p>Primeiro meça p50/p95/p99, CPU, memória, pool, banco, chamadas externas, erros, tamanho da resposta e fila. Depois:</p>
+<ul>
+<li>torne a API stateless;</li><li>escale horizontalmente;</li><li>use async I/O correto;</li><li>controle pool de conexões;</li><li>cacheie leituras quentes;</li><li>otimize queries e índices;</li><li>use paginação e respostas menores;</li><li>mova trabalho longo para workers;</li><li>aplique timeout, rate limit, circuit breaker e backpressure;</li><li>proteja o banco de excesso de concorrência.</li>
+</ul>
+<div class="warning"><strong>Não confunda escala com capacidade:</strong> se o PostgreSQL suporta 2.000 queries/s e você adiciona pods que geram 20.000 queries/s, a escala aumenta a velocidade da falha.</div>
+<div class="answer"><strong>Resposta:</strong> “Eu começaria identificando o gargalo. Tornaria a API stateless e colocaria réplicas atrás de um balanceador, mas limitaria a concorrência conforme a capacidade do banco e das integrações. Para operações longas usaria fila, para leituras quentes cache e para falhas transitórias timeout, retry limitado e circuit breaker.”</div>
+
+<h2 id="cap-14">14. Kubernetes e KEDA</h2>
+<p>Pod é unidade de execução e pode morrer/recomeçar. Estado essencial não deve ficar apenas na memória local.</p>
+<ul><li>readiness: pode receber tráfego;</li><li>liveness: precisa reiniciar;</li><li>startup: precisa de mais tempo para inicializar;</li><li>graceful shutdown: encerra sem perder trabalho.</li></ul>
+<p>KEDA é Kubernetes Event-driven Autoscaling. Ele observa Kafka, Redis Streams, Kinesis, Service Bus, filas e métricas e ajusta réplicas. Não é a fila e não substitui o consumidor.</p>
+<p>O fluxo atual do Spotlight Facts usa ECS; o equivalente seria ECS Service Auto Scaling e CloudWatch. Se o serviço fosse migrado para Kubernetes, KEDA poderia escalar consumidores, respeitando shards, partições, capacidade de Redis e banco.</p>
+
+<h2 id="cap-15">15. Azure DevOps e produção</h2>
+<table><tr><th>Recurso</th><th>Uso</th></tr>
+<tr><td>Boards</td><td>backlog, refinamento, bugs, critérios de aceite</td></tr>
+<tr><td>Repos</td><td>Git, branches, pull requests e políticas</td></tr>
+<tr><td>Pipelines</td><td>build, testes, artefato e deploy</td></tr>
+<tr><td>AKS</td><td>Kubernetes gerenciado</td></tr>
+<tr><td>Service Bus</td><td>filas e tópicos corporativos</td></tr>
+<tr><td>Event Hubs</td><td>ingestão de eventos em alto volume</td></tr>
+<tr><td>Azure Cache for Redis</td><td>cache/projeção compartilhada</td></tr>
+<tr><td>Application Insights</td><td>métricas, logs, traces e dependências</td></tr></table>
+<div class="diagram">commit → lint/type check → testes → build → artefato versionado
+→ staging → validação → produção → health check → monitoramento</div>
+<p>Um deploy seguro promove o mesmo artefato, mantém secrets fora do código, usa migrações compatíveis, rollout gradual, health checks e rollback.</p>
+
+<h2 id="cap-16">16. Observabilidade e troubleshooting</h2>
+<table><tr><th>Sinal</th><th>Exemplos</th></tr>
+<tr><td>logs</td><td>erro estruturado, correlation ID, tenant, operação</td></tr>
+<tr><td>métricas</td><td>latência, erro, throughput, backlog, CPU, memória</td></tr>
+<tr><td>traces</td><td>API → fila → serviço → banco → integração</td></tr></table>
+<p>Em um incidente, descubra impacto, abrangência, mudanças recentes, dependências e operação lenta. Mitigue primeiro quando necessário, confirme a recuperação e depois documente causa e prevenção.</p>
+<div class="answer">“Eu não começaria por uma hipótese. Começaria por métricas e impacto, seguiria a requisição por traces e logs estruturados, verificaria mudanças recentes e capacidade das dependências. Depois aplicaria uma mitigação segura e confirmaria a recuperação.”</div>
+
+<h2 id="cap-17">17. LLMs, tool calling, agentes e evals</h2>
+<h3>17.1 Integração profissional</h3>
+<p>Uma integração de LLM precisa controlar modelo, versão do prompt, timeout, retry, streaming, histórico, tokens, custo, permissões, tenant, dados sensíveis e observabilidade.</p>
+<h3>17.2 Tool calling</h3>
+<div class="diagram">usuário → modelo
+modelo → tool_call: read_tag_state(tag_id)
+backend valida usuário, tenant e schema
+backend executa API/Redis
+backend → tool_result
+backend → modelo
+modelo → resposta final</div>
+<p>O modelo não deve executar SQL arbitrário nem receber credenciais. O backend valida argumentos, autorização, custo e efeitos.</p>
+<h3>17.3 Agentes</h3>
+<p>Um agente interpreta contexto, escolhe uma ferramenta, observa o resultado e continua até concluir ou atingir limites.</p>
+<pre>while iterations &lt; MAX_ITERATIONS:
+    response = model(history, tools)
+    if response.is_final:
+        return response.text
+    result = execute_validated_tool(response.tool_call)
+    history.append(result)
+raise AgentLimitExceeded()</pre>
+<p>Defina máximo de iterações, timeout, orçamento, ferramentas permitidas e tratamento de erro.</p>
+<h3>17.4 Evals</h3>
+<p>Evals são avaliações automatizadas de qualidade. Meça correção, seleção de tool, schema, segurança entre tenants, robustez, latência e custo. Compare versões de prompt/modelo e mantenha casos de regressão.</p>
+
+<h2 id="cap-18">18. SDD — Spec-Driven Development com IA</h2>
+<p>SDD é desenvolvimento orientado por especificação. A spec vira fonte persistente de verdade para humanos, agentes, implementação e validação.</p>
+<div class="diagram">brief → especificação → design → tarefas → implementação → testes → validação</div>
+<p>Uma spec útil contém contexto, objetivo, escopo, fora de escopo, regras, contratos, estados loading/success/empty/error, restrições, critérios de aceite, testes, riscos e métricas.</p>
+<pre># Filtros de rides
+
+Objetivo: localizar rides por número, status e validação.
+
+Regras:
+- filtros podem ser combinados;
+- busca ignora maiúsculas;
+- botão fica desabilitado durante submissão;
+- resposta antiga não sobrescreve busca nova;
+- estado vazio informa que não há resultados.
+
+Critérios:
+- teste por número;
+- teste combinado;
+- teste de erro;
+- teste de estado vazio.</pre>
+<p>O agente pode identificar ambiguidades, propor design, dividir tarefas, implementar e criar testes. O humano continua responsável por requisitos, decisões, revisão e aprovação.</p>
+<div class="answer"><strong>Resposta:</strong> “Com IA, trato a especificação como contrato. Registro contexto, regras, limites, contratos e critérios de aceite. O agente pode ajudar a planejar, implementar e testar, mas eu reviso o resultado contra a spec e os testes. Assim ganho velocidade sem transformar a conversa em uma fonte de requisitos esquecida.”</div>
+
+<h2 id="cap-19">19. Perguntas prováveis</h2>
+<h3>Como processar um arquivo de 10 GB?</h3>
+<p>Object storage, job persistido, mensagem, workers, chunks, progresso, retry idempotente, status para frontend e reprocessamento.</p>
+<h3>Como impedir pedido duplicado?</h3>
+<p>Idempotency key, constraint única, estado persistido e garantia no backend. Desabilitar o botão é apenas UX.</p>
+<h3>O que acontece após processar e antes do ACK?</h3>
+<p>Pode haver reentrega. Consumidor idempotente; operação e registro de processamento coordenados quando possível.</p>
+<h3>Como escolher síncrono ou evento?</h3>
+<p>Síncrono quando o cliente precisa da resposta imediata; evento quando há processamento demorado, picos, desacoplamento ou múltiplos consumidores.</p>
+<h3>Microsserviços sempre são melhores?</h3>
+<p>Não. Eles trazem escala e autonomia, mas também rede, falhas parciais, consistência eventual, observabilidade distribuída e custo operacional.</p>
+<h3>Você conhece KEDA?</h3>
+<div class="answer">“Ainda não operei KEDA diretamente. Minha experiência é com Kinesis, Kafka, Redis Streams, consumidores, checkpoints, reprocessamento e read models. Entendo KEDA como a camada que observa a pressão da fonte de eventos e ajusta réplicas em Kubernetes. No Spotlight, o runtime atual é ECS, então eu usaria Service Auto Scaling e CloudWatch; em Kubernetes avaliaria KEDA, sempre respeitando shards, dependências, idempotência e capacidade do downstream.”</div>
+
+<h2 id="cap-20">20. Checklist para se vender</h2>
+<ul>
+<li>Conte um fluxo completo, não apenas uma lista de ferramentas.</li>
+<li>Diga onde está o estado e quem é o dono dele.</li>
+<li>Mencione duplicidade, retry, timeout e DLQ.</li>
+<li>Diferencie cache, fonte de verdade e read model.</li>
+<li>Relacione escala com banco, filas, shards e integrações.</li>
+<li>Fale de p95/p99, logs estruturados, traces e correlation ID.</li>
+<li>Explique testes do caso feliz, erro, reprocessamento e concorrência.</li>
+<li>Use seu exemplo: MQTT → IoT → Kinesis → Normalizer → Facts → Redis → API.</li>
+<li>Quando não conhecer uma ferramenta, explique o problema que ela resolve e conecte com experiência equivalente.</li>
+</ul>
+
+<h2 id="cap-21">21. Plano de revisão</h2>
+<table><tr><th>Bloco</th><th>Exercício</th></tr>
+<tr><td>Frontend</td><td>explicar DOM, eventos, binding, formulário e renderização</td></tr>
+<tr><td>React/Angular</td><td>comparar hooks, Reactive Forms, props, inputs e outputs</td></tr>
+<tr><td>Build</td><td>explicar Vite, Angular CLI, tree shaking, lazy loading, CDN e cache</td></tr>
+<tr><td>Python</td><td>decidir entre async, thread, processo e worker</td></tr>
+<tr><td>Banco</td><td>analisar query lenta e condição de corrida</td></tr>
+<tr><td>Mensageria</td><td>desenhar pedido, estoque, pagamento e compensações</td></tr>
+<tr><td>Distribuído</td><td>explicar Redis compartilhado, pods, KEDA e downstream</td></tr>
+<tr><td>IA</td><td>escrever uma spec, tool contract e eval de uma feature</td></tr>
+</table>
+
+<h2 id="cap-22">22. Resposta final de apresentação</h2>
+<div class="answer"><strong>“Tenho experiência prática construindo e sustentando sistemas full stack. No frontend, trabalho com Angular e React, formulários, estado, APIs, filtros, mapas, streaming e testes. No backend, atuo com Python, FastAPI/Django, PostgreSQL e processamento assíncrono. Em sistemas distribuídos, já trabalhei com MQTT, Kafka, Kinesis, Redis e pipelines de eventos. Minha preocupação não é apenas fazer o fluxo feliz funcionar: considero idempotência, retry, checkpoints, concorrência, observabilidade, escala e recuperação. Quando uso IA, trabalho com especificação, revisão humana e evals para ganhar velocidade sem perder controle do resultado.”</strong></div>
+<p class="small">Referências: vaga do Grupo Regazzo — https://jobs.recrutei.com.br/grupo-regazzo/vacancy/161273-desenvolvedor-full-stak-python-react-senior ; KEDA — https://keda.sh/docs/latest/concepts/ ; Azure Architecture Center — https://learn.microsoft.com/en-us/azure/architecture/</p>
++
+<h2 id="cap-23">23. O que diferencia um desenvolvedor sênior</h2>
+<p>Senioridade não é saber o nome de todas as ferramentas. É conseguir transformar uma necessidade em uma solução operável, justificar escolhas e prever como ela falha.</p>
+<table>
+<tr><th>Dimensão</th><th>O que se espera</th></tr>
+<tr><td>Produto</td><td>entender impacto, usuário, prioridade e critério de sucesso</td></tr>
+<tr><td>Design</td><td>explicar alternativas, trade-offs, limites e consequências</td></tr>
+<tr><td>Implementação</td><td>código claro, testável, seguro e sustentável</td></tr>
+<tr><td>Operação</td><td>métricas, logs, alertas, rollback e diagnóstico</td></tr>
+<tr><td>Escala</td><td>capacidade, gargalos, dependências e custos</td></tr>
+<tr><td>Colaboração</td><td>documentação, revisão, refinamento e comunicação</td></tr>
+</table>
+<p>Uma resposta sênior evita absolutos como “microserviços sempre escalam” ou “Redis resolve performance”. Explique em que condições a solução funciona e quando ela deixa de funcionar.</p>
+
+<h2 id="cap-24">24. Frontend: conceitos que podem cair</h2>
+<h3>24.1 Event loop e tarefas</h3>
+<p>O JavaScript executa código na thread principal. O navegador administra timers, rede e eventos fora da execução síncrona e coloca callbacks em filas.</p>
+<pre>console.log('A');
+
+setTimeout(() =&gt; console.log('B'), 0);
+
+Promise.resolve().then(() =&gt; console.log('C'));
+
+console.log('D');</pre>
+<p>Resultado esperado:</p>
+<pre>A
+D
+C
+B</pre>
+<p>O callback da Promise entra na fila de microtasks, processada antes dos timers. Essa compreensão ajuda a explicar por que um cálculo síncrono pesado bloqueia a interface e por que respostas assíncronas podem chegar fora da ordem esperada.</p>
+<div class="answer"><strong>Pergunta:</strong> “Por que a tela trava mesmo usando uma chamada assíncrona?”<br><strong>Resposta:</strong> “A chamada pode ser assíncrona, mas o callback ainda executa na thread principal. Se o callback fizer parsing ou cálculo pesado, ele bloqueia a renderização. Eu mediria o tempo, dividiria o processamento, virtualizaria listas ou usaria Web Worker.”</div>
+
+<h3>24.2 Cancelamento e respostas fora de ordem</h3>
+<pre>let requestVersion = 0;
+
+async function search(query) {
+  const version = ++requestVersion;
+  const result = await api.search(query);
+
+  if (version !== requestVersion) return;
+  setResults(result);
+}</pre>
+<p>Em produção, prefira <code>AbortController</code> quando a biblioteca permitir:</p>
+<pre>const controller = new AbortController();
+
+fetch('/api/search?q=horse', {
+  signal: controller.signal
+});
+
+controller.abort();</pre>
+<p>Isso é importante em filtros, autocomplete e telas como o seu <code>RideReviewPage</code>, onde o usuário pode mudar a seleção antes da resposta anterior chegar.</p>
+
+<h3>24.3 CSS: reflow, repaint e composição</h3>
+<p>Alterar tamanho, posição ou geometria pode causar reflow/layout. Alterar cor ou sombra pode causar repaint. Transformações e opacity podem ser compostas em camadas com menor custo, mas não existe regra de que qualquer <code>transform</code> será sempre melhor.</p>
+<p>Evite manipular dezenas de estilos individualmente em loops. Prefira classes, CSS transitions bem delimitadas e medir com DevTools.</p>
+
+<h3>24.4 Estado derivado e fonte da verdade</h3>
+<p>Não armazene como estado algo que pode ser calculado de outro estado.</p>
+<pre>// redundante
+const [fullName, setFullName] = useState('');
+
+useEffect(() =&gt; {
+  setFullName(firstName + ' ' + lastName);
+}, [firstName, lastName]);
+
+// melhor
+const fullName = firstName + ' ' + lastName;</pre>
+<p>Duplicar fontes de verdade gera divergência. Isso vale para React, Angular, Redux, formulários e caches.</p>
+
+<h3>24.5 Estado local, global e remoto</h3>
+<table>
+<tr><th>Tipo</th><th>Exemplo</th><th>Onde manter</th></tr>
+<tr><td>local de UI</td><td>modal aberto, tab selecionada</td><td>componente</td></tr>
+<tr><td>compartilhado</td><td>usuário, permissões, tema</td><td>Context, service ou store</td></tr>
+<tr><td>remoto</td><td>pedidos, rides, current state</td><td>cache/query client</td></tr>
+<tr><td>transitório</td><td>texto digitado antes do submit</td><td>formulário</td></tr>
+</table>
+<p>Redux não deve virar depósito de tudo. Estado remoto tem cache, invalidação, refetch e stale time; uma biblioteca de query geralmente representa melhor esse ciclo.</p>
+
+<h3>24.6 Segurança no frontend</h3>
+<ul>
+<li>Não confie em validação frontend: o backend valida novamente.</li>
+<li>Evite inserir HTML não confiável com APIs equivalentes a <code>innerHTML</code>.</li>
+<li>Entenda XSS, CSRF, CORS, cookies HttpOnly, SameSite e armazenamento de tokens.</li>
+<li>Não coloque secrets em variáveis que chegam ao bundle.</li>
+<li>Controle autorização no backend; esconder botão não é segurança.</li>
+<li>Não exiba stack trace, token ou dados de outro tenant.</li>
+</ul>
+<div class="answer"><strong>Pergunta:</strong> “Se o botão de administrador não aparece, o usuário não tem acesso?”<br><strong>Resposta:</strong> “Não. Isso é apenas comportamento de interface. A API precisa verificar autenticação, autorização, tenant e recurso em cada operação protegida.”</div>
+
+<h3>24.7 TypeScript que um sênior deve explicar</h3>
+<ul>
+<li><strong>union:</strong> valor de tipos possíveis, como <code>Status = 'pending' | 'done'</code>;</li>
+<li><strong>intersection:</strong> combinação de contratos;</li>
+<li><strong>generics:</strong> função ou tipo reutilizável preservando informação;</li>
+<li><strong>type guard:</strong> refinamento seguro de tipo;</li>
+<li><strong>unknown:</strong> valor desconhecido que exige validação;</li>
+<li><strong>any:</strong> desliga grande parte da proteção e deve ser limitado;</li>
+<li><strong>strict:</strong> aumenta segurança, especialmente nullability.</li>
+</ul>
+<pre>type LoadState&lt;T&gt; =
+  | { status: 'idle' }
+  | { status: 'loading' }
+  | { status: 'success'; data: T }
+  | { status: 'error'; message: string };</pre>
+<p>Esse modelo evita combinações impossíveis, como <code>status = success</code> sem dados.</p>
+
+<h2 id="cap-25">25. Backend Python: aprofundamento</h2>
+<h3>25.1 FastAPI e Django</h3>
+<table>
+<tr><th>Aspecto</th><th>FastAPI</th><th>Django/DRF</th></tr>
+<tr><td>estilo</td><td>framework web leve e orientado a tipos/ASGI</td><td>framework completo com ORM, admin, middleware e convenções</td></tr>
+<tr><td>async</td><td>integração natural com ASGI, se dependências forem async</td><td>suporte moderno, mas código ORM e dependências precisam ser avaliados</td></tr>
+<tr><td>dados</td><td>Pydantic para validação/serialização</td><td>serializers, models e forms</td></tr>
+<tr><td>uso</td><td>APIs, serviços e alta concorrência I/O</td><td>produtos completos e domínio rico</td></tr>
+</table>
+<p>A pergunta não é qual é “melhor”. É qual reduz risco no domínio, no time e na operação.</p>
+
+<h3>25.2 Pool de conexões</h3>
+<p>Cada processo/pod pode abrir várias conexões. Se você tem 20 pods e cada um abre 20 conexões, já são 400 conexões potenciais no PostgreSQL.</p>
+<p>Dimensione pool conforme capacidade do banco, não apenas conforme número de requests. Um pool cheio deve aplicar espera ou rejeição controlada, não criar conexões ilimitadas.</p>
+
+<h3>25.3 Timeout e cancelamento</h3>
+<p>Toda chamada externa precisa de timeout. Sem timeout, threads e workers ficam presos até esgotar recursos.</p>
+<ul><li>connect timeout: tempo para conectar;</li><li>read timeout: tempo esperando resposta;</li><li>total timeout: limite da operação inteira;</li><li>deadline: prazo propagado entre serviços.</li></ul>
+<p>O serviço deve respeitar o prazo restante da requisição. Não faz sentido um downstream continuar trabalhando dez minutos depois que o cliente desistiu.</p>
+
+<h3>25.4 Circuit breaker e bulkhead</h3>
+<p>Circuit breaker abre após falhas consecutivas e evita continuar chamando uma dependência indisponível. Bulkhead separa pools/concurrency limits para que uma integração lenta não consuma todos os recursos da aplicação.</p>
+<p>Exemplo: chamadas ao provedor de pagamento não devem impedir consultas de pedidos.</p>
+
+<h3>25.5 Upload seguro</h3>
+<ul><li>limite de tamanho;</li><li>verificação real do tipo de conteúdo;</li><li>nome gerado pelo servidor;</li><li>armazenamento fora do diretório executável;</li><li>antivírus quando necessário;</li><li>autorização do download;</li><li>processamento assíncrono;</li><li>não confiar apenas na extensão.</li></ul>
+
+<h3>25.6 Autenticação e autorização</h3>
+<p>Autenticação responde “quem é você?”. Autorização responde “o que você pode fazer?”. RBAC usa papéis; ABAC considera atributos, tenant, recurso e contexto.</p>
+<p>Tokens precisam de expiração, rotação quando aplicável, armazenamento seguro e revogação coerente. Nunca confie em um <code>user_id</code> vindo do frontend para autorizar acesso.</p>
+
+<h2 id="cap-26">26. PostgreSQL: perguntas de nível sênior</h2>
+<h3>26.1 N+1</h3>
+<p>N+1 acontece quando uma consulta busca N registros e depois faz outra consulta para cada item. Resolva com join, eager loading, batch ou query específica, sempre medindo o plano.</p>
+
+<h3>26.2 Isolamento</h3>
+<table><tr><th>Nível</th><th>Intuição</th></tr>
+<tr><td>Read Committed</td><td>cada statement vê dados confirmados até seu início</td></tr>
+<tr><td>Repeatable Read</td><td>transação mantém visão consistente</td></tr>
+<tr><td>Serializable</td><td>comportamento como execução serial, com possíveis aborts</td></tr>
+</table>
+<p>Escolha conforme o domínio. Nível mais forte pode reduzir concorrência.</p>
+
+<h3>26.3 Paginação</h3>
+<p><code>OFFSET</code> alto pode ficar caro. Para grandes volumes, considere keyset pagination:</p>
+<pre>SELECT *
+FROM events
+WHERE (created_at, id) &lt; (:last_created_at, :last_id)
+ORDER BY created_at DESC, id DESC
+LIMIT 50;</pre>
+<p>A API deve retornar cursor e indicar se há próxima página.</p>
+
+<h3>26.4 Particionamento e retenção</h3>
+<p>Milhões de eventos podem exigir particionamento por tempo ou tenant, retenção, arquivamento e índices locais. Particionar não corrige automaticamente queries ruins.</p>
+
+<h3>26.5 Migrações compatíveis</h3>
+<p>Use estratégia expand/contract: adicionar coluna compatível, publicar código que escreve formato novo e antigo, fazer backfill, mudar leituras e remover estrutura antiga em deploy posterior.</p>
+
+<h2 id="cap-27">27. Mensageria: detalhes obrigatórios</h2>
+<h3>27.1 Command versus event</h3>
+<table><tr><th>Tipo</th><th>Significado</th><th>Exemplo</th></tr>
+<tr><td>command</td><td>pedido para alguém executar algo</td><td><code>ReserveStock</code></td></tr>
+<tr><td>event</td><td>fato que já aconteceu</td><td><code>StockReserved</code></td></tr>
+</table>
+<p>Commands possuem normalmente um destinatário. Events podem ter vários consumidores.</p>
+
+<h3>27.2 At-most-once, at-least-once e effectively-once</h3>
+<ul><li><strong>at-most-once:</strong> entrega zero ou uma vez; pode perder mensagem.</li><li><strong>at-least-once:</strong> tenta entregar até confirmar; pode duplicar.</li><li><strong>exactly-once:</strong> difícil atravessando sistemas diferentes.</li><li><strong>effectively-once:</strong> duplicidade existe, mas idempotência faz o efeito final parecer único.</li></ul>
+<p>Em entrevista, diga que projeta para at-least-once com consumidores idempotentes.</p>
+
+<h3>27.3 Ordenação e partição</h3>
+<p>Kafka ordena dentro de uma partição. Kinesis ordena dentro de um shard. Para preservar ordem por pedido ou tag, use essa entidade como chave de particionamento. Não exija ordem global sem necessidade.</p>
+
+<h3>27.4 Schema evolution</h3>
+<p>Eventos precisam ser compatíveis. Adicionar campo opcional é geralmente mais seguro que renomear ou remover campo usado. Versione contratos quando mudanças forem incompatíveis.</p>
+
+<h3>27.5 Backpressure</h3>
+<p>Backpressure ocorre quando produtores são mais rápidos que consumidores. Controle produção, ajuste batch, aumente consumidores quando possível, pause origem, use fila durável ou degrade funcionalidade.</p>
+
+<h2 id="cap-28">28. Saga completa com falhas</h2>
+<h3>28.1 Estado persistido</h3>
+<pre>{
+  "saga_id": "saga-987",
+  "order_id": "order-123",
+  "state": "PAYMENT_PENDING",
+  "completed_steps": ["ORDER_CREATED", "STOCK_RESERVED"],
+  "attempts": {
+    "reserve_stock": 1,
+    "authorize_payment": 2
+  }
+}</pre>
+<p>Não mantenha o estado da Saga somente na memória do orquestrador. Se o pod reiniciar, outro precisa continuar.</p>
+
+<h3>28.2 Matriz de falhas</h3>
+<table><tr><th>Falha</th><th>Ação</th></tr>
+<tr><td>estoque sem item</td><td>cancelar pedido; não chamar pagamento</td></tr>
+<tr><td>pagamento recusado</td><td>liberar estoque; cancelar</td></tr>
+<tr><td>timeout do pagamento</td><td>consultar status por idempotency key antes de repetir</td></tr>
+<tr><td>entrega indisponível</td><td>retry; pedido pode ficar confirmado aguardando envio</td></tr>
+<tr><td>orquestrador reinicia</td><td>reler Saga persistida e retomar</td></tr>
+<tr><td>mensagem duplicada</td><td>deduplicar por message_id/operation key</td></tr>
+<tr><td>compensação falha</td><td>COMPENSATION_PENDING + alerta/manual retry</td></tr>
+</table>
+
+<h3>28.3 Ponto de não retorno</h3>
+<p>Algumas Sagas possuem operação irreversível. Antes dela, compensações podem desfazer passos; depois dela, o fluxo deve avançar por operações retryable até consistência. Pagamento liquidado pode exigir estorno, não rollback.</p>
+
+<h2 id="cap-29">29. Redis em produção</h2>
+<h3>29.1 Cache stampede</h3>
+<p>Quando uma chave expira, milhares de requests podem consultar o banco simultaneamente. Use TTL com jitter, lock de recomputação, stale-while-revalidate ou prewarm.</p>
+<h3>29.2 Hot key</h3>
+<p>Uma chave muito acessada pode saturar um shard. Identifique por métricas e considere distribuição, réplica de leitura ou mudança de modelo.</p>
+<h3>29.3 Eviction</h3>
+<p>Defina se dados podem ser removidos. Se Redis contém estado essencial, eviction silenciosa pode ser desastre. Monitore memória, hit ratio, evictions, latência e conexões.</p>
+<h3>29.4 Atualização segura</h3>
+<pre>if incoming.sequence &gt; stored.sequence:
+    atomic compare-and-set
+else:
+    ignore_outdated_event</pre>
+
+<h2 id="cap-30">30. KEDA e autoscaling em profundidade</h2>
+<p>KEDA observa uma fonte e fornece métrica para autoscaling. Para Kafka, a métrica comum é lag; para Kinesis, capacidade/shards ou uma métrica externa como iterator age; para Redis Streams, backlog configurado pelo scaler.</p>
+<ul><li>quantidade de partições/shards;</li><li>mensagens processadas por pod;</li><li>tempo por lote;</li><li>limite do banco e Redis;</li><li>máximo de réplicas;</li><li>tempo de startup;</li><li>cooldown;</li><li>graceful shutdown.</li></ul>
+<div class="answer"><strong>Resposta:</strong> “Eu não aumentaria pods automaticamente sem verificar o gargalo. Mais pods só ajudam se houver capacidade de particionamento e downstream. Usaria backlog, idade, throughput e saúde das dependências para definir escala e limites.”</div>
+
+<h2 id="cap-31">31. Azure DevOps e produção</h2>
+<table><tr><th>Recurso</th><th>Uso</th></tr>
+<tr><td>Boards</td><td>backlog, refinamento, bugs, critérios de aceite</td></tr>
+<tr><td>Repos</td><td>Git, branches, pull requests e políticas</td></tr>
+<tr><td>Pipelines</td><td>build, testes, artefato e deploy</td></tr>
+<tr><td>AKS</td><td>Kubernetes gerenciado</td></tr>
+<tr><td>Service Bus</td><td>filas e tópicos corporativos</td></tr>
+<tr><td>Event Hubs</td><td>ingestão de eventos em alto volume</td></tr>
+<tr><td>Azure Cache for Redis</td><td>cache/projeção compartilhada</td></tr>
+<tr><td>Application Insights</td><td>métricas, logs, traces e dependências</td></tr>
+</table>
+<div class="diagram">commit → lint/type check → testes → build → artefato
+→ staging → validação → produção → health check → monitoramento</div>
+<p>Use artefato imutável, secrets fora do código, migrações compatíveis, rollout gradual, health checks e rollback.</p>
+
+<h2 id="cap-32">32. Banco de perguntas — frontend</h2>
+<ol>
+<li><strong>O que é DOM?</strong> Representação em memória do HTML como árvore de nós.</li>
+<li><strong>Quem dispara input?</strong> O navegador; o código registra listener para reagir.</li>
+<li><strong>Input versus change?</strong> Input reage durante alteração; change após alteração confirmada/foco perdido, conforme o controle.</li>
+<li><strong>O que é binding?</strong> Ligação entre estado, propriedades e eventos.</li>
+<li><strong>One-way versus two-way?</strong> One-way explicita direção e callbacks; two-way sincroniza estado e campo.</li>
+<li><strong>Por que key estável?</strong> Identidade correta na reconciliação.</li>
+<li><strong>Quando useEffect é inadequado?</strong> Para cálculo derivado ou lógica que deve estar no handler.</li>
+<li><strong>Como evitar resposta antiga?</strong> AbortController ou versão da requisição.</li>
+<li><strong>Quando useMemo?</strong> Cálculo custoso ou identidade relevante, após medir.</li>
+<li><strong>React recria DOM inteiro?</strong> Componente pode executar novamente; DOM recebe diferenças necessárias.</li>
+<li><strong>O que é bundler?</strong> Resolve módulos, transforma código e gera assets.</li>
+<li><strong>O que é tree shaking?</strong> Remoção de exports não utilizados.</li>
+<li><strong>Como reduzir bundle?</strong> Lazy routes, imports dinâmicos, tree shaking e dependências menores.</li>
+<li><strong>O que é CDN?</strong> Rede distribuída para entrega de assets.</li>
+<li><strong>Como resolver imagem grande?</strong> Formato, compressão, dimensões, srcset, lazy e CDN.</li>
+<li><strong>Como testar componente?</strong> Montar DOM de teste, simular usuário e verificar comportamento observável.</li>
+<li><strong>Por que frontend não autoriza?</strong> Usuário pode alterar cliente; backend decide.</li>
+<li><strong>Como tratar formulário grande?</strong> Modelo explícito, validação, estados, acessibilidade e submissão idempotente.</li>
+</ol>
+
+<h2 id="cap-33">33. Banco de perguntas — Python e APIs</h2>
+<ol>
+<li><strong>Thread ou processo para CPU?</strong> Processo/worker no CPython tradicional.</li>
+<li><strong>Async resolve CPU?</strong> Não; resolve espera de I/O.</li>
+<li><strong>Biblioteca síncrona em async?</strong> Pode bloquear o event loop.</li>
+<li><strong>Como escalar FastAPI?</strong> stateless, workers, réplicas, pool, cache e métricas.</li>
+<li><strong>Quando 202?</strong> Operação aceita, mas assíncrona.</li>
+<li><strong>Como tratar timeout?</strong> timeout explícito, retry transitório, circuit breaker.</li>
+<li><strong>Arquivo grande?</strong> storage, chunks, worker, progresso e retry.</li>
+<li><strong>Autenticação versus autorização?</strong> identidade versus permissão.</li>
+<li><strong>N+1?</strong> consulta de coleção mais uma por item; resolver com join/batch/eager loading.</li>
+<li><strong>Pool excessivo?</strong> dimensionar por pod/processo e capacidade do banco.</li>
+<li><strong>Idempotência de API?</strong> repetição não duplica efeito.</li>
+<li><strong>Como impedir request duplicado?</strong> idempotency key e constraint.</li>
+<li><strong>Como tratar erros?</strong> contrato padronizado, logs internos e mensagem segura ao cliente.</li>
+<li><strong>Como versionar API?</strong> compatibilidade, depreciação e migração orientada por contrato.</li>
+</ol>
+
+<h2 id="cap-34">34. Banco de perguntas — banco e distribuídos</h2>
+<ol>
+<li><strong>EXPLAIN?</strong> Plano estimado; ANALYZE executa e mede.</li>
+<li><strong>Índice sempre ajuda?</strong> Não; depende da consulta e custa em writes.</li>
+<li><strong>Race condition?</strong> Resultado depende de interleaving concorrente.</li>
+<li><strong>Estoque não negativo?</strong> update condicional, constraint e verificar linhas afetadas.</li>
+<li><strong>Outbox?</strong> Dado e evento na mesma transação, relay depois.</li>
+<li><strong>Inbox?</strong> Registro de mensagens processadas para deduplicação.</li>
+<li><strong>Evento ou sync?</strong> Resposta imediata e acoplamento versus desacoplamento e absorção de picos.</li>
+<li><strong>Eventual consistency?</strong> Projeções convergem, mas podem divergir temporariamente.</li>
+<li><strong>Como preservar ordem?</strong> Particionar por entidade e usar sequência.</li>
+<li><strong>Backpressure?</strong> Controle quando produtor supera consumidor.</li>
+<li><strong>Como observar backlog?</strong> lag/idade, throughput, erro, retry, DLQ.</li>
+<li><strong>Redis em pods diferentes é o mesmo?</strong> Só com endpoint compartilhado.</li>
+<li><strong>Replicação é imediata?</strong> Pode ser assíncrona; observar lag.</li>
+<li><strong>Cache stampede?</strong> Jitter, lock, prewarm ou stale-while-revalidate.</li>
+</ol>
+
+<h2 id="cap-35">35. Banco de perguntas — arquitetura e Saga</h2>
+<ol>
+<li><strong>O que é Saga?</strong> Transações locais coordenadas com compensações.</li>
+<li><strong>Rollback global?</strong> Não; compensação e consistência eventual.</li>
+<li><strong>Orquestração?</strong> Controlador central persistindo estado e comandos.</li>
+<li><strong>Coreografia?</strong> Serviços reagem a eventos sem controlador central.</li>
+<li><strong>Quem orquestra?</strong> Serviço/workflow de negócio, não o broker isoladamente.</li>
+<li><strong>Command?</strong> Pedido para executar ação.</li>
+<li><strong>Event?</strong> Fato já ocorrido.</li>
+<li><strong>Restart do orquestrador?</strong> Estado persistido e mensagens duráveis.</li>
+<li><strong>Pagamento timeout?</strong> Consultar status por chave idempotente antes de cobrar novamente.</li>
+<li><strong>Compensação falha?</strong> Estado pendente, alerta, retry e operação manual.</li>
+<li><strong>Como rastrear?</strong> saga_id, order_id, correlation_id, logs e tracing.</li>
+<li><strong>Como testar?</strong> happy path, cada falha, duplicidade, timeout, restart e compensação.</li>
+<li><strong>Quando não usar?</strong> Transação local ou distribuição sem benefício concreto.</li>
+</ol>
+
+<h2 id="cap-36">36. Banco de perguntas — produção e DevOps</h2>
+<ol>
+<li><strong>API lenta?</strong> p95/p99, traces, queries, dependências, CPU, pool e mudanças.</li>
+<li><strong>Deploy seguro?</strong> artefato imutável, migração compatível, health check, rollout e rollback.</li>
+<li><strong>Readiness versus liveness?</strong> readiness controla tráfego; liveness reinicia.</li>
+<li><strong>Graceful shutdown?</strong> parar novo trabalho e finalizar/devolver o atual.</li>
+<li><strong>O que escala KEDA?</strong> workload Kubernetes conforme sinais de evento.</li>
+<li><strong>Mais pods sempre resolvem fila?</strong> Não; considerar shards/partições e downstream.</li>
+<li><strong>O que alertar?</strong> latência, erro, backlog, idade, saturação, DLQ, restart, conexões e custo.</li>
+<li><strong>Rollback de banco?</strong> preferir compatibilidade expand/contract.</li>
+<li><strong>Como trabalhar com incidente?</strong> mitigar, comunicar, investigar, confirmar e fazer postmortem.</li>
+<li><strong>Como fazer mudança arriscada?</strong> feature flag, canary, métrica de sucesso e rollback.</li>
+</ol>
+
+<h2 id="cap-37">37. Banco de perguntas — IA e SDD</h2>
+<ol>
+<li><strong>Tool calling?</strong> Modelo solicita operação estruturada; backend valida e executa.</li>
+<li><strong>Modelo executa SQL?</strong> Não diretamente; ferramentas restritas e autorizadas.</li>
+<li><strong>Agente?</strong> Loop de modelo, ferramentas, observação e decisão com limites.</li>
+<li><strong>Evals?</strong> Medem correção, segurança, tools, schema, robustez, custo e latência.</li>
+<li><strong>SDD?</strong> Spec versionada orienta design, tarefas, código e validação.</li>
+<li><strong>Spec é prompt?</strong> Não; é artefato persistente, revisável e verificável.</li>
+<li><strong>Quem decide?</strong> Humanos definem intenção, limites e aprovação; IA acelera execução.</li>
+<li><strong>Como evitar IA errada?</strong> contexto, spec, testes, revisão e validação comportamental.</li>
+<li><strong>Como versionar prompts?</strong> tratar prompt como código, registrar versão, modelo, inputs e evals.</li>
+<li><strong>Como proteger dados?</strong> redaction, tenant guard, autorização de tools, logs seguros e menor privilégio.</li>
+</ol>
+
+<h2 id="cap-38">38. Resposta final de apresentação</h2>
+<div class="answer"><strong>“Tenho experiência prática construindo e sustentando sistemas full stack. No frontend, trabalho com Angular e React, formulários, estado, APIs, filtros, mapas, streaming e testes. No backend, atuo com Python, FastAPI/Django, PostgreSQL e processamento assíncrono. Em sistemas distribuídos, trabalhei com MQTT, Kafka, Kinesis, Redis e pipelines de eventos. Minha preocupação não é apenas fazer o fluxo feliz funcionar: considero idempotência, retry, checkpoints, concorrência, observabilidade, escala, segurança e recuperação. Quando uso IA, trabalho com especificação, revisão humana, tool calling controlado e evals para ganhar velocidade sem perder domínio do resultado.”</strong></div>
+
+<h2 id="cap-39">39. Novas vagas-alvo: VAAS — mapa de competências</h2>
+<p>As três vagas da VAAS têm uma base comum: construir interfaces React/TypeScript para uma plataforma de decisão e gestão de risco. O frontend precisa tornar agentes de IA compreensíveis e controláveis: quem configura um agente deve entender suas capacidades; quem revisa uma decisão deve visualizar o que o agente observou, quais ferramentas chamou, quais dados recebeu e como chegou ao resultado.</p>
+
+<div class="callout">
+<strong>Senior Front-end Developer — foco de senioridade:</strong> arquitetura de frontend em escala, interfaces para configurar/publicar/acompanhar agentes, visualização de execuções em tempo real, revisão e aprovação humana, estados parciais, retomada, design system, tRPC com tipos ponta a ponta, testes no mesmo PR, decisões registradas em specs e ADRs, PRs pequenos e arquitetura verificada no CI.
+</div>
+<div class="callout">
+<strong>Front-end Developer Pleno — foco de execução:</strong> entregar telas e fluxos a partir de specs e designs, contribuir para componentes reutilizáveis, tratar loading/erro/streaming, integrar com o backend, escrever testes de componente e E2E e participar das discussões técnicas com orientação nos casos mais complexos.
+</div>
+<div class="callout">
+<strong>Desenvolvedor(a) Frontend — foco de produto:</strong> interfaces modernas, rápidas, responsivas e orientadas a dados, integração com UX/UI e Data Science, React, Next.js, TypeScript, Redux, TailwindCSS, Design System, Storybook, Figma, OAuth/OIDC, CI/CD, Docker e cloud.
+</div>
+
+<h3>Stack que você deve saber explicar</h3>
+<ul>
+<li><strong>Base:</strong> JavaScript, TypeScript, React, HTML semântico, CSS responsivo e acessibilidade.</li>
+<li><strong>Build:</strong> Vite, Bun, Next.js, code splitting, tree shaking, cache e Web Vitals.</li>
+<li><strong>Dados e rotas:</strong> TanStack Query, TanStack Router, tRPC, REST, WebSocket e SSE.</li>
+<li><strong>UI:</strong> Tailwind CSS, Radix UI, design tokens, composição e design system.</li>
+<li><strong>Estado:</strong> React Hook Form, Zod, Zustand, Redux e separação entre estado local, servidor e URL.</li>
+<li><strong>Interfaces complexas:</strong> React Flow para grafos, D3 para visualização, CodeMirror para edição e Yjs/CRDT para colaboração.</li>
+<li><strong>Qualidade:</strong> Testing Library, Vitest ou Bun test, Playwright, Cypress, SonarQube, Biome e fitness functions.</li>
+<li><strong>Entrega:</strong> Git, GitHub Actions, Docker, ambientes, feature flags, observabilidade e rollback.</li>
+</ul>
+
+<h2 id="cap-40">40. React em nível sênior: como pensar a arquitetura</h2>
+<h3>40.1 Estado local, estado de servidor, estado global e estado da URL</h3>
+<p>Um erro comum é colocar tudo em Redux ou Zustand. O tipo de estado deve determinar a ferramenta:</p>
+<ul>
+<li><strong>Estado local:</strong> modal aberto, aba selecionada, valor temporário de um input. Use <code>useState</code> ou <code>useReducer</code>.</li>
+<li><strong>Estado de servidor:</strong> usuários, imóveis, execuções de agentes e resultados de API. Use TanStack Query ou equivalente; ele controla cache, refetch, invalidação, loading, erro e deduplicação.</li>
+<li><strong>Estado global de UI:</strong> tema, preferências, sidebar, filtros compartilhados. Zustand ou Redux podem fazer sentido.</li>
+<li><strong>Estado da URL:</strong> busca, filtros, paginação e ordenação que precisam ser compartilháveis e preservados ao recarregar. Use router/search params.</li>
+<li><strong>Estado de formulário:</strong> valores, dirty, touched, erros e submissão. React Hook Form reduz rerenders; Zod centraliza validação e inferência de tipos.</li>
+</ul>
+
+<p><strong>Resposta de entrevista:</strong> “Eu separo estado de servidor de estado de interface. Dados vindos da API ficam em TanStack Query, que oferece cache e invalidação. Zustand ou Redux ficam para estado de UI realmente compartilhado. Filtros e paginação vão para a URL, e React Hook Form com Zod cuida de formulários e validação.”</p>
+
+<h3>40.2 TanStack Query: cache não é apenas um objeto em memória</h3>
+<p>Uma query precisa de uma chave estável e completa:</p>
+<pre><code>const executions = useQuery({
+  queryKey: ["agent-executions", agentId, { status, page }],
+  queryFn: () =&gt; api.executions.list({ agentId, status, page }),
+  staleTime: 30_000,
+});</code></pre>
+<p>A chave deve incluir tudo que muda o resultado. Depois de uma mutação, invalide a query relacionada:</p>
+<pre><code>const queryClient = useQueryClient();
+
+const mutation = useMutation({
+  mutationFn: publishAgent,
+  onSuccess: () =&gt; {
+    queryClient.invalidateQueries({ queryKey: ["agents", agentId] });
+  },
+});</code></pre>
+<p>Você deve saber explicar <code>staleTime</code> (por quanto tempo o dado é considerado recente), <code>gcTime</code> (tempo de retenção não utilizado), retry, refetch ao focar a janela, optimistic update e o risco de mostrar dados antigos depois de uma mutação.</p>
+
+<h3>40.3 tRPC e tipos ponta a ponta</h3>
+<p>Em REST, frontend e backend normalmente compartilham apenas um contrato OpenAPI ou tipos gerados. Em tRPC, o cliente deriva tipos diretamente dos procedimentos do servidor. Isso reduz divergência de payload e facilita autocomplete, mas cria acoplamento maior entre os dois lados: mudanças de contrato precisam ser versionadas e coordenadas.</p>
+<p><strong>O que falar:</strong> “Tipos compartilhados evitam que o frontend suponha um formato diferente do backend, mas ainda precisamos de validação em runtime, especialmente para dados externos. Eu usaria Zod para validar entrada e saída, testes de contrato e compatibilidade durante deploys.”</p>
+
+<h3>40.4 React rendering e rerender</h3>
+<p>Quando estado ou props mudam, React executa a função do componente, produz uma nova árvore de elementos e compara essa árvore com a anterior. O reconciliador calcula as alterações necessárias; depois o React atualiza o DOM. Um rerender da função não significa necessariamente que todo o DOM será recriado.</p>
+<ul>
+<li><strong>Re-render:</strong> React recalcula a saída do componente.</li>
+<li><strong>Commit:</strong> React aplica as mudanças no DOM.</li>
+<li><strong>Effect:</strong> código para sincronizar com algo externo ao React; não deve ser usado para derivar valores simples.</li>
+<li><strong>Memoização:</strong> use <code>useMemo</code>, <code>useCallback</code> e <code>memo</code> quando houver custo ou instabilidade de referência comprovados, não por reflexo.</li>
+</ul>
+<p>Em listas, <code>key</code> identifica a identidade estável do item. Usar o índice como key pode associar estado visual ao item errado quando a lista é reordenada, inserida ou removida.</p>
+
+<h2 id="cap-41">41. Interfaces para agentes de IA</h2>
+<p>Um agente não entrega apenas uma resposta final. A interface precisa representar um processo observável:</p>
+<pre><code>idle
+→ running
+→ planning
+→ calling_tool
+→ receiving_tool_result
+→ waiting_for_approval
+→ completed | failed | cancelled</code></pre>
+
+<h3>41.1 Streaming com SSE</h3>
+<p>SSE (Server-Sent Events) mantém uma conexão HTTP aberta em que o servidor envia eventos para o navegador. É adequado quando o fluxo é predominantemente servidor → cliente, como tokens de uma resposta, progresso de uma execução e atualização de status. WebSocket é bidirecional e faz sentido quando cliente e servidor precisam enviar mensagens continuamente, como colaboração ou interação em tempo real.</p>
+<pre><code>const source = new EventSource(`/api/agents/${executionId}/events`);
+
+source.onmessage = (event) =&gt; {
+  const message = JSON.parse(event.data);
+  setExecution((current) =&gt; applyEvent(current, message));
+};
+
+source.onerror = () =&gt; {
+  source.close();
+  scheduleReconnect();
+};</code></pre>
+<p>Uma implementação sênior trata reconexão, heartbeat, duplicidade, ordem, último evento recebido e retomada. O backend deve fornecer um cursor ou <code>last_event_id</code> para o cliente recuperar eventos perdidos. A UI deve representar estados parciais sem apagar o que já foi confirmado.</p>
+
+<h3>41.2 Visualização de tool calls e evidências</h3>
+<p>Para uma decisão regulada, mostre uma timeline auditável:</p>
+<ol>
+<li>entrada recebida;</li>
+<li>interpretação ou classificação;</li>
+<li>ferramenta chamada;</li>
+<li>argumentos validados, com dados sensíveis ocultados;</li>
+<li>resultado da ferramenta;</li>
+<li>regra ou política aplicada;</li>
+<li>decisão final;</li>
+<li>aprovação ou revisão humana.</li>
+</ol>
+<p>O frontend não deve inventar uma explicação que não veio do backend. Ele apresenta evidências e estados fornecidos pelo sistema, indicando claramente quando algo é parcial, estimado ou ainda está em processamento.</p>
+
+<h3>41.3 Aprovação humana</h3>
+<p>Ações com efeito importante podem exigir human-in-the-loop. O fluxo deve tornar a aprovação explícita, impedir duplo clique, tratar expiração e refletir concorrência:</p>
+<pre><code>POST /executions/:id/approve
+Headers: Idempotency-Key: approval-execution-123
+Body: { "version": 7 }
+</code></pre>
+<p>A versão evita aprovar uma execução que mudou desde que o revisor a abriu. O backend é a autoridade; esconder o botão no frontend não é controle de segurança.</p>
+
+<h2 id="cap-42">42. Dados em tempo real, reconexão e concorrência</h2>
+<h3>SSE versus WebSocket</h3>
+<table><tr><th>Critério</th><th>SSE</th><th>WebSocket</th></tr>
+<tr><td>Direção</td><td>Servidor para cliente</td><td>Bidirecional</td></tr>
+<tr><td>Transporte</td><td>HTTP</td><td>Conexão WebSocket</td></tr>
+<tr><td>Uso típico</td><td>Progresso, streaming de texto, notificações</td><td>Colaboração, jogos, chat interativo</td></tr>
+<tr><td>Reconexão</td><td>Suportada pelo protocolo, mas precisa de cursor</td><td>Implementada pela aplicação</td></tr></table>
+
+<p>Uma reconexão segura precisa de:</p>
+<ul><li>backoff com jitter;</li><li>limite de tentativas e estado offline visível;</li><li>identificador de execução/conversa;</li><li>cursor do último evento confirmado;</li><li>deduplicação no reducer;</li><li>tratamento de evento fora de ordem;</li><li>cancelamento ao desmontar o componente.</li></ul>
+
+<h3>Yjs e CRDT</h3>
+<p>Yjs implementa estruturas CRDT: várias réplicas podem editar um documento e depois convergir sem depender de um lock central para cada tecla. O frontend precisa lidar com presença de usuários, cursores, conflitos, reconexão, sincronização inicial e permissões. CRDT resolve convergência de dados; não resolve sozinho autorização, auditoria ou regras de negócio.</p>
+
+<h2 id="cap-43">43. Design system, Radix, Tailwind e acessibilidade</h2>
+<h3>43.1 Composição em vez de componentes gigantes</h3>
+<p>Um design system deve oferecer primitives acessíveis e componentes compostos de forma previsível. Radix UI fornece comportamento e acessibilidade para componentes como Dialog, Popover, Select e Tooltip; Tailwind fornece utilitários visuais. A aplicação deve adicionar tokens, semântica de produto e padrões de composição.</p>
+<pre><code>&lt;Dialog.Root&gt;
+  &lt;Dialog.Trigger asChild&gt;
+    &lt;Button&gt;Revisar decisão&lt;/Button&gt;
+  &lt;/Dialog.Trigger&gt;
+  &lt;Dialog.Content&gt;
+    &lt;Dialog.Title&gt;Aprovar execução&lt;/Dialog.Title&gt;
+    ...
+  &lt;/Dialog.Content&gt;
+&lt;/Dialog.Root&gt;</code></pre>
+
+<h3>43.2 Checklist de acessibilidade</h3>
+<ul>
+<li>HTML semântico antes de ARIA: <code>button</code> para ação, <code>a</code> para navegação, headings em ordem.</li>
+<li>Todo controle de formulário tem label associado.</li>
+<li>Fluxo completo funciona com teclado e foco é visível.</li>
+<li>Dialog move foco para dentro, impede foco atrás e devolve foco ao gatilho.</li>
+<li>Mensagens de erro são anunciadas e associadas ao campo.</li>
+<li>Cor não é o único indicador de estado.</li>
+<li>Contraste, zoom, reduced motion e leitores de tela são considerados.</li>
+<li>Testes usam axe ou equivalente, mas revisão manual continua necessária.</li>
+</ul>
+
+<h3>43.3 Tokens</h3>
+<p>Tokens nomeiam decisões visuais: <code>color.action.primary</code>, <code>space.4</code>, <code>radius.md</code>, <code>text.body</code>. Eles permitem mudar tema e manter consistência sem espalhar valores hexadecimais pelo código. Um senior deve discutir tokens semânticos versus tokens brutos e como documentá-los no Storybook.</p>
+
+<h2 id="cap-44">44. Performance real de frontend</h2>
+<p>Performance começa pelo diagnóstico. Use DevTools Performance, Network, Lighthouse e Web Vitals para descobrir se o problema é download, JavaScript, renderização, layout, rede, API ou interação.</p>
+<ul>
+<li><strong>LCP:</strong> tempo até o maior conteúdo visível; imagens, fontes e SSR influenciam.</li>
+<li><strong>INP:</strong> responsividade após interação; excesso de trabalho na main thread prejudica.</li>
+<li><strong>CLS:</strong> estabilidade visual; imagens sem dimensões e conteúdo que aparece depois causam deslocamento.</li>
+<li><strong>TTFB:</strong> tempo até o primeiro byte; backend, CDN, SSR e rede influenciam.</li>
+</ul>
+<p>Para listas grandes, use virtualização, paginação/cursor, memoização de linhas e evite renderizar milhares de nós. Para grafos, calcule layout fora do caminho crítico, reduza detalhes em zoom distante e use canvas/WebGL quando SVG se tornar pesado.</p>
+<p>Imagens devem ter dimensões reservadas, formatos modernos quando possível, compressão, <code>srcset</code>, <code>loading="lazy"</code> fora da área inicial e CDN. Lazy loading não é desculpa para carregar uma imagem principal tarde demais.</p>
+
+<h3>Vite, Next.js e SSR</h3>
+<p>Vite oferece desenvolvimento rápido e build baseado em módulos/rollup. Next.js adiciona roteamento, SSR, SSG, streaming e estratégias de cache. SSR reduz o tempo até conteúdo inicial e pode ajudar SEO, mas aumenta complexidade: hidratação, diferenças entre servidor e navegador, cache de dados, componentes client/server e risco de HTML divergente.</p>
+
+<h2 id="cap-45">45. Formulários, validação e segurança no frontend</h2>
+<p>Validação no frontend melhora a experiência; nunca substitui a validação no backend. O schema deve comunicar tipos e regras:</p>
+<pre><code>const schema = z.object({
+  name: z.string().min(2),
+  riskLevel: z.enum(["low", "medium", "high"]),
+});
+
+type AgentForm = z.infer&lt;typeof schema&gt;;</code></pre>
+<p>Ao submeter:</p>
+<ul><li>desabilite apenas o que realmente deve ser impedido;</li><li>mostre progresso e erro recuperável;</li><li>preserve os valores digitados;</li><li>evite duplo submit com estado e idempotency key;</li><li>não exponha tokens secretos no bundle;</li><li>trate XSS, conteúdo HTML e URLs externas com cuidado;</li><li>use OAuth/OIDC corretamente, com PKCE para aplicações públicas quando aplicável.</li></ul>
+
+<h2 id="cap-46">46. Testes que as vagas esperam</h2>
+<h3>Teste de componente</h3>
+<p>Testa o comportamento de um componente próximo da realidade do usuário: renderizar loading, preencher formulário, receber erro, abrir modal, navegar por teclado e reagir a dados. Testing Library recomenda consultar por role, label e texto, não por detalhes internos ou classes CSS.</p>
+<h3>Teste E2E</h3>
+<p>Playwright ou Cypress testa o fluxo completo no navegador: login, configuração de agente, publicação, execução, streaming, aprovação e tratamento de falha. Use poucos cenários críticos e mantenha dados determinísticos.</p>
+<h3>Contrato e integração</h3>
+<p>Teste se o frontend e backend concordam em schemas, códigos de erro, paginação e eventos. Com tRPC, tipos reduzem incompatibilidades, mas testes ainda verificam comportamento e autorização.</p>
+<h3>Como responder por que testar</h3>
+<p>“Eu testo comportamento que protege o produto: estados de loading/erro, validação, permissões, mutações e fluxos críticos. Testes de componente dão feedback rápido; E2E cobre integração real. Não busco cobertura alta de linhas sem significado; busco cobertura de decisões e regressões relevantes.”</p>
+
+<h2 id="cap-47">47. Feature-Sliced Design e arquitetura de frontend</h2>
+<p>Feature-Sliced Design organiza o código por responsabilidade e domínio, evitando uma pasta de componentes sem fronteiras claras. Uma divisão comum é:</p>
+<pre><code>src/
+  app/          # bootstrap, providers, rotas globais
+  pages/        # composição de páginas
+  widgets/      # blocos grandes de interface
+  features/     # ações de negócio do usuário
+  entities/     # conceitos de domínio
+  shared/       # UI, utilitários e infraestrutura reutilizável
+</code></pre>
+<p>O objetivo não é decorar pastas. É controlar dependências: uma feature não deve importar uma página; componentes compartilhados não devem conhecer regras específicas de uma tela. Fitness functions no CI podem verificar regras como limites de importação, convenções de nomenclatura e dependências proibidas.</p>
+
+<h2 id="cap-48">48. Internacionalização</h2>
+<p>Internacionalização não é apenas traduzir textos. Considere locale, pluralização, datas, números, moeda, timezone, direção do texto, tamanho variável das frases e acessibilidade. Nunca concatene frases traduzíveis em partes; use mensagens parametrizadas:</p>
+<pre><code>t`The agent completed ${count} steps`</code></pre>
+<p>Teste português e inglês, especialmente labels longos, tabelas, botões e mensagens de erro. O estado de idioma deve estar na URL, preferência do usuário ou configuração do tenant, conforme o produto.</p>
+
+<h2 id="cap-49">49. Quality gates, CI e colaboração com agentes de código</h2>
+<p>Um pipeline frontend saudável executa, em ordem rápida:</p>
+<ol><li>formatação e lint;</li><li>typecheck;</li><li>testes unitários/componentes;</li><li>build;</li><li>testes E2E críticos;</li><li>análise SonarQube;</li><li>fitness functions de arquitetura;</li><li>artefato versionado e deploy controlado.</li></ol>
+<p>Biome unifica formatter e lint em muitos projetos TypeScript. SonarQube ajuda a encontrar bugs, code smells e vulnerabilidades, mas não substitui revisão. Fitness functions são verificações automatizadas de regras arquiteturais.</p>
+<p>Ao usar Claude Code, Codex ou outro agente, trate a saída como uma contribuição de código: forneça contexto e spec, peça plano, revise cada alteração, execute testes, examine diffs e verifique segurança. O agente não é responsável pelo comportamento em produção; o engenheiro é.</p>
+
+<h2 id="cap-50">50. Banco de perguntas — React e TypeScript</h2>
+<ol>
+<li><strong>Por que não colocar tudo em Redux?</strong> Estado de servidor, formulário, URL e UI têm ciclos de vida diferentes.</li>
+<li><strong>Quando usar useEffect?</strong> Para sincronizar com sistemas externos; não para calcular valor derivado durante render.</li>
+<li><strong>Como evitar loop de effect?</strong> Dependências corretas, cleanup, funções estáveis e remover o effect quando ele não é necessário.</li>
+<li><strong>O que key representa?</strong> Identidade estável do item, não posição visual.</li>
+<li><strong>Como debugar rerender?</strong> React DevTools Profiler, contadores e inspeção de props/contexto.</li>
+<li><strong>Controlled versus uncontrolled?</strong> Valor controlado pelo React versus DOM/ref; React Hook Form usa técnicas eficientes de uncontrolled.</li>
+<li><strong>Como modelar erro de API?</strong> Estado discriminado por loading, success, empty, error e retry.</li>
+<li><strong>O que é optimistic update?</strong> Atualiza UI antes da confirmação e reverte se a operação falhar.</li>
+<li><strong>O que é stale cache?</strong> Dado possivelmente antigo; definir política de refetch e invalidação.</li>
+<li><strong>Como tipar resposta desconhecida?</strong> Receber unknown e validar em runtime com Zod antes de usar.</li>
+<li><strong>Por que TypeScript não protege resposta de API?</strong> Tipos são apagados em runtime; dados externos precisam de validação.</li>
+<li><strong>Como reduzir bundle?</strong> analisar bundle, code splitting, lazy routes, tree shaking, dependências menores e compressão.</li>
+<li><strong>Como tratar acessibilidade de modal?</strong> foco, teclado, escape, título, descrição e retorno ao gatilho.</li>
+<li><strong>CSS-in-JS ou Tailwind?</strong> avaliar runtime, tokens, consistência, DX, bundle e estratégia do produto.</li>
+<li><strong>Como lidar com lista de 100 mil itens?</strong> paginação, virtualização, busca no servidor e renderização incremental.</li>
+</ol>
+
+<h2 id="cap-51">51. Banco de perguntas — dados em tempo real e IA</h2>
+<ol>
+<li><strong>Como exibir streaming sem perder conteúdo?</strong> reducer por evento, cursor, deduplicação e reconexão.</li>
+<li><strong>SSE ou WebSocket?</strong> SSE para servidor→cliente; WebSocket para comunicação bidirecional contínua.</li>
+<li><strong>O que acontece se o cliente desconectar?</strong> reconectar com backoff e recuperar a partir do último evento confirmado.</li>
+<li><strong>Como mostrar tool call?</strong> timeline com nome, status, argumentos seguros, duração, resultado e erro.</li>
+<li><strong>Como evitar aprovar duas vezes?</strong> desabilitar UI, idempotency key e controle de versão no backend.</li>
+<li><strong>O frontend pode autorizar uma ação?</strong> Não sozinho; backend valida identidade, tenant e permissão.</li>
+<li><strong>Como tratar uma resposta parcial?</strong> diferenciar partial, final, failed e cancelled no modelo de estado.</li>
+<li><strong>Como testar streaming?</strong> fixture de eventos, ordem, duplicidade, reconexão, evento perdido e encerramento.</li>
+<li><strong>Como lidar com prompt injection na UI?</strong> tratar conteúdo do usuário como dado, não instrução; renderizar com escaping e aplicar políticas no backend.</li>
+<li><strong>Como controlar custo?</strong> mostrar progresso/cotas quando necessário, limitar contexto, cancelar execução e medir tokens por operação.</li>
+</ol>
+
+<h2 id="cap-52">52. Banco de perguntas — senioridade e arquitetura frontend</h2>
+<ol>
+<li><strong>Como você decide entre REST e tRPC?</strong> considerar fronteira de times, versionamento, tipos, clientes externos e acoplamento.</li>
+<li><strong>Como evoluir um design system?</strong> tokens, primitives acessíveis, composição, documentação, migração e depreciação.</li>
+<li><strong>Como quebrar um PR grande?</strong> preparar tipos/base, componente, integração e remoção separadamente, cada um compilável.</li>
+<li><strong>O que uma spec deve conter?</strong> objetivo, usuários, estados, contrato, restrições, critérios de aceitação e riscos.</li>
+<li><strong>Como revisar código gerado por IA?</strong> entender cada linha, testar cenários de falha, verificar imports, segurança, performance e aderência à arquitetura.</li>
+<li><strong>Como diagnosticar tela lenta?</strong> medir Web Vitals, bundle, rede, profiler, renders, layout e dependências externas.</li>
+<li><strong>Como trabalhar com design?</strong> alinhar estados, responsividade, conteúdo real, foco, erro e comportamento antes de codar.</li>
+<li><strong>Como decidir se uma abstração vale a pena?</strong> observar repetição e variabilidade reais; abstrair comportamento estável, não apenas markup parecido.</li>
+<li><strong>O que é uma decisão arquitetural reversível?</strong> experimento isolado com fronteira clara; registre hipóteses e métricas para decidir continuar.</li>
+<li><strong>Como medir qualidade frontend?</strong> erro, performance, acessibilidade, conversão/uso, regressões, tempo de entrega e satisfação dos usuários.</li>
+</ol>
+
+<h2 id="cap-53">53. Plano de estudo prioritário para as vagas VAAS</h2>
+<ol>
+<li><strong>React + TypeScript:</strong> rendering, hooks, composição, contexto, tipos, formulários e erros.</li>
+<li><strong>TanStack Query:</strong> query keys, cache, invalidation, mutations, optimistic updates e estados de servidor.</li>
+<li><strong>Streaming:</strong> SSE, WebSockets, reconexão, eventos parciais e visualização de execução.</li>
+<li><strong>Design system:</strong> Radix, Tailwind, tokens, composição, Storybook e a11y.</li>
+<li><strong>Testes:</strong> Testing Library, Playwright/Cypress, mocks, fixtures, contratos e testes acessíveis.</li>
+<li><strong>Arquitetura:</strong> Feature-Sliced Design, boundaries, PRs pequenos, ADRs e fitness functions.</li>
+<li><strong>Performance:</strong> Web Vitals, virtualização, bundle, lazy loading, imagens, memoização e profiling.</li>
+<li><strong>IA no frontend:</strong> tool calls, timelines, evidências, human-in-the-loop, estados e custo.</li>
+<li><strong>Next.js:</strong> SSR, SSG, streaming, hydration, cache e diferenças entre server/client.</li>
+<li><strong>Entrega:</strong> Vite/Bun, CI, Biome, SonarQube, Docker, feature flags e rollback.</li>
+</ol>
+
+<h2 id="cap-54">54. Como conectar suas experiências às vagas</h2>
+<div class="answer"><strong>“Minha experiência mais recente combina React/TypeScript e Angular no frontend com APIs Python, sistemas distribuídos e IA integrada ao produto. No frontend, trabalhei com React Router, Vite, Tailwind, Radix UI, formulários, estados de loading/erro, streaming via SSE e Vitest. No backend, implementei as APIs e ferramentas que alimentam essas interfaces, incluindo permissões, tenants, quotas, custos e observabilidade. Isso me permite entender a experiência do usuário e também o contrato, a consistência e os limites do sistema por trás da tela. Para uma plataforma de agentes, eu aplicaria esse conhecimento na visualização de execuções, tool calls, evidências, estados parciais e fluxos de aprovação humana.”</strong></div>
+
+<h2 id="cap-55">55. Fontes das vagas-alvo</h2>
+<p>As descrições consultadas foram as vagas de Senior Front-end Developer — React, Front-end Developer Pleno — React e Desenvolvedor(a) Frontend da VAAS. Os requisitos foram incorporados ao guia como material de estudo, sem substituir a descrição oficial caso ela seja alterada.</p>
+<ul>
+<li><a href="https://vaas.inhire.app/vagas/6e9268b3-31a2-4643-9542-f91c7a77e86e/senior-front-end-developer-react">Senior Front-end Developer — React</a></li>
+<li><a href="https://vaas.inhire.app/vagas/28fd2037-be6e-457f-98fb-6f32ac810572/front-end-developer-pleno-react">Front-end Developer Pleno — React</a></li>
+<li><a href="https://vaas.inhire.app/vagas/fa764a2f-79f1-4176-81d5-76b1388d52de/desenvolvedora-frontend">Desenvolvedor(a) Frontend</a></li>
+</ul>
+
+<h2 id="cap-56">56. React versus Angular: comparação para entrevistas</h2>
+<p>React e Angular resolvem o mesmo problema geral: construir interfaces web reativas, compostas por componentes e conectadas a dados. A diferença principal é de escopo e opinião arquitetural. React é uma biblioteca focada na camada de interface; Angular é um framework completo, com convenções e soluções oficiais para mais partes da aplicação.</p>
+
+<table><tr><th>Aspecto</th><th>React</th><th>Angular</th></tr>
+<tr><td>Natureza</td><td>Biblioteca de UI; o time escolhe várias peças</td><td>Framework completo e opinativo</td></tr>
+<tr><td>Linguagem comum</td><td>JavaScript/TypeScript com JSX/TSX</td><td>TypeScript com templates HTML</td></tr>
+<tr><td>Componentes</td><td>Funções, hooks e composição</td><td>Classes/decorators ou APIs modernas, template e injeção de dependência</td></tr>
+<tr><td>Estado</td><td>useState, useReducer, Context, Zustand, Redux, TanStack Query</td><td>Services, RxJS, Signals, inputs/outputs e stores</td></tr>
+<tr><td>Roteamento</td><td>React Router, TanStack Router ou Next.js</td><td>Angular Router oficial</td></tr>
+<tr><td>Formulários</td><td>React Hook Form, Formik, validação com Zod</td><td>Reactive Forms e Template-driven Forms</td></tr>
+<tr><td>Injeção de dependência</td><td>Não vem como mecanismo central; composição e providers são escolhidos pelo time</td><td>DI é parte central do framework</td></tr>
+<tr><td>Reatividade</td><td>rerender, hooks e bibliotecas de estado</td><td>change detection, RxJS e Signals</td></tr>
+<tr><td>Build</td><td>Vite, Next.js, tooling escolhido pelo projeto</td><td>Angular CLI e configuração integrada</td></tr>
+<tr><td>Liberdade</td><td>Alta flexibilidade; exige decisões e padronização do time</td><td>Mais convenções; reduz decisões, mas aumenta acoplamento ao framework</td></tr>
+</table>
+
+<h3>56.1 React com exemplo prático</h3>
+<p>No React, um componente é normalmente uma função que recebe props e retorna JSX. Hooks conectam o componente a estado, efeitos e outras capacidades:</p>
+<pre><code>function SearchButton() {
+  const [text, setText] = useState("");
+  const canSearch = text.trim().length &gt;= 3;
+
+  return (
+    &lt;div&gt;
+      &lt;input
+        value={text}
+        onChange={(event) =&gt; setText(event.target.value)}
+      /&gt;
+      &lt;button disabled={!canSearch}&gt;Buscar&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+<p>O estado é atualizado com <code>setText</code>. O React agenda um novo render; a expressão <code>canSearch</code> é recalculada e a propriedade <code>disabled</code> muda no DOM se necessário.</p>
+
+<h3>56.2 Angular com o mesmo exemplo</h3>
+<p>No Angular, a lógica fica em uma classe TypeScript e o template HTML usa binding:</p>
+<pre><code>@Component({
+  selector: "app-search",
+  template: `
+    &lt;input [(ngModel)]="text" /&gt;
+    &lt;button [disabled]="text.trim().length &lt; 3"&gt;
+      Buscar
+    &lt;/button&gt;
+  `
+})
+export class SearchComponent {
+  text = "";
+}</code></pre>
+<p><code>[(ngModel)]</code> é two-way binding: atualiza a propriedade quando o usuário digita e atualiza o input quando a propriedade muda. Em aplicações maiores, Reactive Forms costuma ser mais explícito:</p>
+<pre><code>form = this.fb.nonNullable.group({
+  search: ["", [Validators.minLength(3)]],
+});
+
+// template
+&lt;input formControlName="search" /&gt;
+&lt;button [disabled]="form.invalid"&gt;Buscar&lt;/button&gt;</code></pre>
+
+<h3>56.3 React não é “Angular menor”</h3>
+<p>Essa comparação simplificada costuma aparecer em entrevistas. React não oferece oficialmente todas as decisões de uma aplicação. O projeto precisa definir roteamento, fetching, cache, formulários, padrões de pastas, bibliotecas de UI e estratégia de testes. Isso permite escolher a ferramenta mais adequada, mas exige mais disciplina arquitetural.</p>
+<p>Angular já traz uma visão integrada: CLI, router, HttpClient, DI, forms, guards, interceptors, testing utilities e convenções de módulos/standalone components. Isso facilita alinhar equipes grandes, mas o time precisa seguir o modelo do framework e lidar com mais abstrações.</p>
+
+<h3>56.4 Estado e fluxo de dados</h3>
+<p>No React, a comunicação comum é explícita por props: o componente pai passa dados e callbacks para o filho. Para subir informação, o filho chama uma função recebida. Context evita prop drilling, mas não deve virar um banco global para todos os dados.</p>
+<pre><code>function Parent() {
+  const [selectedId, setSelectedId] = useState&lt;string | null&gt;(null);
+  return &lt;Child selectedId={selectedId} onSelect={setSelectedId} /&gt;;
+}</code></pre>
+<p>No Angular, componentes podem se comunicar por <code>@Input()</code> e <code>@Output()</code>, enquanto services injetados compartilham regras e estado:</p>
+<pre><code>@Input() selectedId: string | null = null;
+@Output() selected = new EventEmitter&lt;string&gt;();</code></pre>
+<p>Em ambos, a pergunta sênior não é “qual tem two-way binding?”. É: <strong>qual é a fonte de verdade, quem pode alterar o estado e como o fluxo é rastreável?</strong></p>
+
+<h3>56.5 Ciclo de vida e efeitos</h3>
+<p>No React, <code>useEffect</code> sincroniza com sistemas externos: assinatura de evento, timer, WebSocket ou chamada imperativa. Ele não deve ser usado para derivar <code>fullName</code> a partir de <code>firstName</code> e <code>lastName</code>; isso pode ser calculado durante o render.</p>
+<pre><code>useEffect(() =&gt; {
+  const socket = connect(executionId);
+  socket.on("event", onEvent);
+  return () =&gt; socket.close();
+}, [executionId, onEvent]);</code></pre>
+<p>No Angular, hooks como <code>ngOnInit</code>, <code>ngOnChanges</code>, <code>ngAfterViewInit</code> e <code>ngOnDestroy</code> representam fases do ciclo de vida. A inscrição em Observables deve ser encerrada, preferencialmente usando recursos como <code>takeUntilDestroyed</code>, para evitar vazamento de memória.</p>
+
+<h3>56.6 Observables, Promises e TanStack Query</h3>
+<p>Angular usa RxJS de forma central. Um Observable representa uma sequência de valores ao longo do tempo e pode ser cancelado, combinado e transformado. Uma Promise representa normalmente uma conclusão única. React não impõe RxJS; TanStack Query resolve o problema de estado de servidor com cache, refetch, mutations e invalidação.</p>
+<pre><code>// Angular/RxJS
+this.api.getExecutions().pipe(
+  map(response =&gt; response.items),
+  catchError(() =&gt; of([])),
+);
+
+// React/TanStack Query
+const { data, isPending, error } = useQuery({
+  queryKey: ["executions"],
+  queryFn: api.getExecutions,
+});</code></pre>
+
+<h3>56.7 Vantagens e problemas de cada escolha</h3>
+<table><tr><th>Tecnologia</th><th>Vantagens</th><th>Desafios</th></tr>
+<tr><td>React</td><td>Ecossistema amplo, composição, flexibilidade, adoção forte, bom encaixe para produtos e design systems</td><td>Decisões fragmentadas, excesso de bibliotecas, inconsistência entre projetos e necessidade de definir padrões</td></tr>
+<tr><td>Angular</td><td>Framework integrado, convenções, DI, forms, router e tooling oficiais; bom para equipes e aplicações corporativas</td><td>Curva maior, mais abstrações, bundle e atualização do framework exigem cuidado, maior acoplamento às convenções</td></tr>
+</table>
+<p>Nenhum dos dois é automaticamente mais rápido. Performance depende de dados, rendering, componentes, rede, bundle, consultas e estratégia de cache. Um senior mede antes de decidir.</p>
+
+<h3>56.8 Como responder “qual você prefere?”</h3>
+<p>Uma resposta madura evita transformar preferência pessoal em regra:</p>
+<div class="answer"><strong>“Tenho experiência prática com os dois. Angular oferece uma estrutura mais completa e opinativa, com DI, Router, Forms, HttpClient e RxJS integrados; isso ajuda a manter consistência em aplicações corporativas. React é mais focado na UI e dá maior liberdade para escolher router, cache, formulários e estado, o que favorece composição e design systems, mas exige mais decisões de arquitetura. Eu escolheria considerando o contexto do produto, o conhecimento do time, o ecossistema existente, requisitos de SSR, acessibilidade, performance, manutenção e custo de migração.”</strong></div>
+
+<h3>56.9 Perguntas que podem cair sobre React versus Angular</h3>
+<ol>
+<li><strong>React é framework?</strong> Estritamente, é uma biblioteca de UI; frameworks como Next.js completam outras capacidades.</li>
+<li><strong>Angular é só uma biblioteca?</strong> Não; é um framework completo com convenções e ferramentas integradas.</li>
+<li><strong>O que equivale a hooks no Angular?</strong> Não existe uma cópia direta; há lifecycle hooks, services, RxJS e Signals, com responsabilidades diferentes.</li>
+<li><strong>React tem two-way binding?</strong> Não como mecanismo central; pode ser implementado controlando valor e evento, ou por bibliotecas.</li>
+<li><strong>Angular sempre usa módulos?</strong> Versões modernas suportam standalone components; módulos ainda aparecem em muitos projetos.</li>
+<li><strong>Como otimizar Angular?</strong> OnPush, Signals, trackBy/track, evitar subscriptions desnecessárias, lazy routes, profiling e bundle analysis.</li>
+<li><strong>Como otimizar React?</strong> medir rerenders, estabilizar identidade quando necessário, dividir código, virtualizar listas, cache de servidor e evitar trabalho na main thread.</li>
+<li><strong>Como testar os dois?</strong> testar comportamento; Testing Library/Jest/Vitest/Playwright em React e TestBed/Jasmine/Karma/Playwright em Angular, conforme o projeto.</li>
+<li><strong>Como migrar Angular para React?</strong> delimitar módulos, manter contratos, migrar por fatias, compartilhar design tokens e observar regressões.</li>
+<li><strong>Qual é melhor para SEO?</strong> depende da estratégia; Angular SSR e Next.js oferecem soluções, mas precisam ser configurados corretamente.</li>
+</ol>
+
+<h2 id="cap-57">57. Laboratório executável: React Frontend Interview Lab</h2>
+<p>Foi criado um projeto prático em <code>/Users/israelsilva/PycharmProjects/react-frontend-interview-lab</code>. Ele usa React + TypeScript/Vite no frontend e FastAPI no backend. A aplicação simula uma plataforma de agentes de IA com configuração, execução, tool calls, evidências, streaming e aprovação humana.</p>
+<table><tr><th>Seção do guia</th><th>Exemplo executável</th></tr>
+<tr><td>DOM, eventos e one-way binding</td><td><code>src/pages/BasicsPage.tsx</code>: input, <code>onChange</code>, estado e botão condicionado</td></tr>
+<tr><td>React Router e providers</td><td><code>src/App.tsx</code> e <code>src/main.tsx</code></td></tr>
+<tr><td>TanStack Query e estado de servidor</td><td><code>src/pages/AgentPage.tsx</code> e <code>src/lib/api.ts</code></td></tr>
+<tr><td>React Hook Form + Zod</td><td><code>src/components/AgentForm.tsx</code></td></tr>
+<tr><td>Zustand e estado global</td><td><code>src/store/uiStore.ts</code></td></tr>
+<tr><td>REST, schemas e idempotência</td><td><code>src/lib/api.ts</code> e <code>backend/main.py</code></td></tr>
+<tr><td>SSE, estados parciais e retomada</td><td><code>src/lib/api.ts</code>, <code>src/pages/AgentPage.tsx</code> e rota <code>/api/executions/{id}/stream</code></td></tr>
+<tr><td>Timeline de tool calls e evidências</td><td><code>src/components/EventTimeline.tsx</code> e <code>src/components/FlowGraph.tsx</code></td></tr>
+<tr><td>Formulário com aprovação humana</td><td><code>src/pages/AgentPage.tsx</code> e <code>POST /api/executions/{id}/approve</code></td></tr>
+<tr><td>FastAPI e mocks</td><td><code>backend/main.py</code>, com instruções no README</td></tr>
+<tr><td>Testes de componente</td><td><code>src/components/SectionLabel.test.tsx</code></td></tr>
+<tr><td>React versus Angular</td><td>Comentários <code>Angular equivalente</code> em cada arquivo e seção 56</td></tr>
+</table>
+<h3>Como executar o laboratório</h3>
+<pre><code>cd /Users/israelsilva/PycharmProjects/react-frontend-interview-lab
+npm install
+npm run dev
+
+# em outro terminal
+python -m venv .venv
+source .venv/bin/activate
+pip install -r backend/requirements.txt
+python -m uvicorn backend.main:app --reload --port 8000</code></pre>
+<p>Leia primeiro o <code>README.md</code> do projeto. Ele contém o roteiro de estudo e a tabela completa de assuntos. O backend usa memória apenas para manter o laboratório simples; em produção, o estado seria persistido e os eventos seriam duráveis.</p>
+
+<h2 id="cap-58">58. Bundler, publicação e performance no laboratório</h2>
+<p>A parte de build e publicação também está demonstrada no projeto executável:</p>
+<table><tr><th>Conceito</th><th>Exemplo</th></tr>
+<tr><td>Bundler</td><td>Vite/Rollup em <code>vite.config.ts</code></td></tr>
+<tr><td>Tree shaking</td><td>exports não utilizados são removidos no build de produção</td></tr>
+<tr><td>Minificação</td><td>Vite comprime JavaScript e CSS ao executar <code>npm run build</code></td></tr>
+<tr><td>Code splitting</td><td><code>lazy()</code> e <code>import()</code> em <code>src/App.tsx</code></td></tr>
+<tr><td>Manual chunks</td><td>React, dados e formulários separados em <code>vite.config.ts</code></td></tr>
+<tr><td>Lazy route</td><td>tela “Performance e build” em <code>src/pages/PerformancePage.tsx</code></td></tr>
+<tr><td>Lista grande</td><td>janela didática de registros e orientação para TanStack Virtual</td></tr>
+<tr><td>Imagem</td><td>dimensões reservadas, <code>loading="lazy"</code> e formato responsivo</td></tr>
+<tr><td>Cache/CDN</td><td><code>nginx.conf</code> com <code>Cache-Control: immutable</code> para assets hashados</td></tr>
+<tr><td>SPA fallback</td><td>Nginx devolve <code>index.html</code> para rotas do React</td></tr>
+<tr><td>Containerização</td><td><code>Dockerfile</code> com build Node e runtime Nginx</td></tr>
+</table>
+<p>Para estudar, rode <code>npm run build</code> e examine <code>dist/assets</code>. Você verá que o resultado não é necessariamente um único arquivo: há chunks do framework, bibliotecas e rotas carregadas sob demanda. Em produção, o CDN distribui esses arquivos, o hash permite cache longo e o <code>index.html</code> permanece com cache curto para apontar para os novos hashes.</p>
+
+<h2 id="cap-59">59. Guia teórico dentro da aplicação</h2>
+<p>O laboratório agora contém o próprio guia em <code>/guide</code>. A tela <code>src/pages/GuidePage.tsx</code> permite navegar entre DOM/eventos, React/hooks, formulários, estado de servidor, streaming, IA, performance, arquitetura e React versus Angular. O conteúdo está em <code>src/data/studyGuide.ts</code>, e cada exemplo possui um <code>StudyLink</code> contextual para abrir a explicação sem sair do localhost.</p>
+<p>Ao estudar <code>BasicsPage.tsx</code>, clique em “Estudar DOM e eventos dentro do app”. Em <code>AgentPage.tsx</code>, abra as explicações de tool calling e SSE. Em Performance, abra a seção de bundler. Assim, a teoria, o código React e o equivalente Angular ficam acessíveis na mesma aplicação.</p>
+
+<h2 id="cap-60">60. Estrutura de estudo por tópico no laboratório</h2>
+<p>Cada tópico do guia interno agora segue a sequência completa:</p>
+<ol>
+<li><strong>Conceitos detalhados:</strong> cada termo da lista é explicado individualmente, como DOM, input, listener, renderização, queryKey, SSE, CDN e tree shaking.</li>
+<li><strong>Exemplo React:</strong> trecho curto que corresponde ao código executável.</li>
+<li><strong>Equivalente Angular:</strong> comparação com binding, services, RxJS, Reactive Forms, Router ou lifecycle hooks.</li>
+<li><strong>Arquivo e linhas:</strong> referência para abrir o código real e alterá-lo.</li>
+<li><strong>Perguntas de entrevista:</strong> pergunta provável e resposta técnica sugerida.</li>
+<li><strong>Exercício integrado:</strong> sequência de alterações no projeto e o resultado que deve ser observado.</li>
+<li><strong>Como responder:</strong> síntese final para verbalizar o conceito na entrevista.</li>
+</ol>
+<p>O conteúdo está em <code>src/data/studyGuide.ts</code>, a renderização em <code>src/pages/GuidePage.tsx</code> e os links contextuais em <code>src/components/StudyLink.tsx</code>.</p>
+
+<h2 id="cap-61">61. Laboratório DevTools dentro de cada tópico</h2>
+<p>Cada tópico do guia interno também possui instruções de inspeção no navegador. No Chrome para macOS, use <code>Cmd + Option + I</code>; no Windows/Linux, <code>Ctrl + Shift + I</code>. O bloco indica o painel, o elemento que deve ser localizado, uma alteração para fazer e o comportamento esperado.</p>
+<ul>
+<li><strong>Elements:</strong> observar input, atributos, classes, DOM, acessibilidade e estados como disabled.</li>
+<li><strong>Console:</strong> executar <code>document.querySelector</code>, inspecionar valores e testar APIs do navegador.</li>
+<li><strong>Network:</strong> observar REST, status, headers, cache, payload e streaming.</li>
+<li><strong>EventStream:</strong> acompanhar os chunks do SSE e perceber estados parciais.</li>
+<li><strong>React DevTools:</strong> inspecionar props, state, árvore de componentes e renders.</li>
+<li><strong>Profiler:</strong> medir renders e descobrir componentes que recalculam sem necessidade.</li>
+<li><strong>Performance:</strong> gravar carregamento, layout, pintura e trabalho da main thread.</li>
+<li><strong>Lighthouse:</strong> relacionar LCP, INP, CLS, acessibilidade e boas práticas.</li>
+<li><strong>Sources:</strong> colocar breakpoints e acompanhar handlers passo a passo.</li>
+</ul>
+
+<h2 id="cap-62">62. Hooks Lab: um hook por exercício</h2>
+<p>A seção React, JSX e estado possui uma tela separada em <code>/hooks</code>. Cada card demonstra um hook isoladamente, para evitar misturar conceitos:</p>
+<ul>
+<li><strong>useState:</strong> contador e atualização funcional.</li>
+<li><strong>useEffect:</strong> timer com cleanup.</li>
+<li><strong>useMemo:</strong> cálculo derivado e estado não relacionado.</li>
+<li><strong>useCallback:</strong> referência de função com filho memoizado.</li>
+<li><strong>useRef:</strong> foco no DOM e valor que não causa render.</li>
+<li><strong>useReducer:</strong> transições por ações.</li>
+<li><strong>useContext:</strong> valor compartilhado sem prop drilling.</li>
+<li><strong>useId:</strong> associação acessível entre label e input.</li>
+<li><strong>useTransition/useDeferredValue:</strong> atualização não urgente em lista grande.</li>
+<li><strong>custom hook:</strong> debounce reutilizável.</li>
+</ul>
+<p>O código está em <code>src/pages/HooksLabPage.tsx</code>. A seção interna também explica, para cada hook, o equivalente Angular com lifecycle hooks, services, RxJS, Signals, DI ou CDK.</p>
+
+<h2 id="cap-63">63. Subexemplos separados para todos os tópicos</h2>
+<p>A mesma separação usada no Hooks Lab foi aplicada aos demais tópicos. DOM possui exercícios independentes de HTML semântico, DOM, input, click e renderização; formulários separam controlled input, React Hook Form, Zod, acessibilidade e idempotência; estado de servidor separa queryKey, staleTime, mutation, optimistic update e store.</p>
+<p>Streaming separa SSE, WebSocket, estado parcial, reconexão e deduplicação. IA separa schema de tool, timeline, evidence, human-in-the-loop e segurança. Performance separa bundler, tree shaking, minificação, lazy loading, CDN/cache e Web Vitals. Arquitetura separa Feature-Sliced Design, Design System, testes de componente, E2E e quality gates. React versus Angular separa biblioteca/framework, binding, lifecycle, RxJS/estado e Dependency Injection.</p>
+<p>Na tela de cada tópico, a área <strong>“Subexemplos separados — um conceito por vez”</strong> mostra arquivo, linhas, rota, ação prática e equivalente Angular.</p>
+
+<h2 id="cap-64">64. Definição essencial: o que é um Hook?</h2>
+<p>Hook é uma função especial do React, normalmente iniciada por <code>use</code>, que conecta um componente funcional a capacidades do React, como estado, efeitos, contexto, referências, memoização e prioridade de atualização. Ele não é um evento, uma chamada HTTP nem um componente visual.</p>
+<p>Hooks permitem reutilizar lógica de comportamento entre componentes sem classes e sem herança. Devem ser chamados apenas no nível superior de um componente ou de outro custom hook, nunca dentro de condições, loops ou callbacks, porque o React depende da mesma ordem de chamadas em todos os renders.</p>
+<p>No Angular não existe um equivalente único. Lifecycle hooks, services, Dependency Injection, RxJS e Signals resolvem partes diferentes desse problema.</p>
+
+<h2 id="cap-65">65. Hook, runtime do React e ciclo de vida Angular</h2>
+<p>O runtime do React é o motor que executa componentes, mantém o estado associado a cada instância, agenda atualizações, compara árvores e faz o commit no DOM. Hooks são a API que conecta a função do componente a esse motor. Uma variável local comum não substitui <code>useState</code>, porque seria reinicializada quando a função fosse executada novamente.</p>
+<p><code>useEffect</code> pode lembrar <code>ngOnInit</code> e <code>ngOnDestroy</code>, mas não é igual: ele roda depois do commit e pode repetir quando suas dependências mudam. Angular instancia classes e chama <code>ngOnInit</code> uma vez, usa <code>ngOnChanges</code> para inputs, <code>ngOnDestroy</code> para limpeza, services/DI para dependências, RxJS para streams e Signals/computed/effect para reatividade.</p>
+
+</body>
+</html>

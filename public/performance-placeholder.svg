@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title">
+  <title>Placeholder de dashboard</title>
+  <rect width="640" height="360" rx="20" fill="#d9efeb"/>
+  <rect x="45" y="48" width="550" height="34" rx="8" fill="#087d72" opacity=".8"/>
+  <rect x="45" y="112" width="255" height="180" rx="12" fill="#fff" opacity=".8"/>
+  <rect x="325" y="112" width="270" height="80" rx="12" fill="#fff" opacity=".8"/>
+  <rect x="325" y="212" width="270" height="80" rx="12" fill="#fff" opacity=".8"/>
+</svg>

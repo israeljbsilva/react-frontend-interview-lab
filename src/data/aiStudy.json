@@ -1,0 +1,667 @@
+{
+  "items": [
+    {
+      "id": "llm",
+      "title": "LLMs, tokens e inferência",
+      "question": "O que é um LLM?",
+      "concept": "LLM significa Large Language Model, ou modelo de linguagem de grande porte. É um sistema de IA treinado com grandes quantidades de dados para aprender padrões de linguagem. Quando você faz uma pergunta, ele usa esses padrões e as informações recebidas para gerar uma resposta. O chat é a aplicação que conversa com você; o LLM é uma das peças que ela usa.",
+      "label": "No código",
+      "connection": "O Spotlight desacopla o loop dos provedores por um protocolo Python. Há adaptadores para Bedrock e OpenAI direto. Isso permite manter uma mesma lógica de turno e testar com um cliente simulado.",
+      "file": "spotlight_chat/llm/base.py",
+      "line": 322,
+      "chapter": 17,
+      "terms": [
+        {
+          "name": "Treinamento e inferência",
+          "meaning": "Durante o treinamento, exemplos ajustam os parâmetros, os valores numéricos internos do modelo. Inferência é usar o modelo já treinado para responder agora. Uma conversa pode fornecer informações novas para a resposta daquele momento sem alterar esses parâmetros."
+        },
+        {
+          "name": "Token",
+          "meaning": "É uma unidade em que o texto é dividido para o modelo processar. Pode ser uma palavra, parte dela ou pontuação. O modelo calcula possibilidades para o próximo token, escolhe um e repete o processo. É assim que forma frases inteiras."
+        }
+      ],
+      "steps": [
+        "Você pergunta “Onde está a tag 12?”. O modelo consegue entender a pergunta mesmo sem ter recebido uma localização.",
+        "Imagine que o sistema consulte o rastreamento e devolva “Galpão B, última leitura às 09h10”. Esse dado entra na próxima chamada ao modelo.",
+        "Agora há evidência para dizer “A última leitura foi no Galpão B às 09h10”. Dizer que ela continua lá exigiria evidência adicional."
+      ],
+      "questions": [
+        {
+          "question": "O que é um LLM e de onde vem a informação sobre uma tag?",
+          "answer": "Um LLM é um modelo que gera linguagem a partir do contexto recebido. No Spotlight, ele pode interpretar uma pergunta sobre uma tag. A localização vem da consulta ao sistema de rastreamento, e a resposta deve respeitar o horário da última observação."
+        },
+        {
+          "question": "Como o projeto integra mais de um provedor?",
+          "answer": "O orquestrador conversa com uma interface Python comum. Os adaptadores traduzem as chamadas para Bedrock ou OpenAI direto. Assim consigo testar o fluxo com um cliente simulado e verificar o comportamento de cada adaptador separadamente."
+        }
+      ]
+    },
+    {
+      "id": "contexto",
+      "title": "Prompt, histórico e contexto",
+      "question": "O que são prompt, histórico e contexto?",
+      "concept": "Prompt é a entrada que orienta o modelo em uma chamada. Histórico é a conversa registrada. Contexto é o conjunto de informações efetivamente apresentado ao modelo para produzir aquela resposta, como instruções, mensagens anteriores e dados de ferramentas.",
+      "label": "No código",
+      "connection": "O assembler monta blocos determinísticos. prompt_version identifica a versão das instruções; cache_lineage também considera ferramentas e modelo. Compactor trata históricos extensos. Reutilizar um prefixo de prompt tem uma finalidade diferente de guardar uma resposta de estoque em cache.",
+      "file": "spotlight_chat/prompt/assembler.py",
+      "line": 52,
+      "chapter": 17,
+      "terms": [
+        {
+          "name": "Janela de contexto",
+          "meaning": "É o limite de tokens que o modelo consegue considerar na chamada. Quando a conversa cresce, a aplicação pode selecionar ou resumir trechos antigos. O resumo precisa preservar os fatos necessários para continuar a tarefa."
+        },
+        {
+          "name": "Prefixo e cache",
+          "meaning": "O prefixo é a parte inicial da entrada. Um provedor compatível pode reaproveitar processamento de uma parte idêntica entre chamadas. Isso ajuda no custo ou no tempo de processamento; a localização de uma tag ainda precisa vir da fonte apropriada."
+        }
+      ],
+      "steps": [
+        "Primeira mensagem: “Procure a tag 12 na filial Centro”. A aplicação registra a entidade e o escopo.",
+        "Segunda mensagem: “E ontem?”. Sozinha, a frase não identifica a tag. Com o contexto anterior, o modelo pode pedir os eventos de ontem da mesma tag e filial."
+      ],
+      "questions": [
+        {
+          "question": "Como o modelo entende “e ontem?” depois de uma pergunta sobre uma tag?",
+          "answer": "A aplicação precisa levar para a próxima chamada a entidade já identificada e o escopo da conversa. Com isso, “ontem” muda o intervalo de consulta sem perder a referência à tag."
+        },
+        {
+          "question": "Como você investigaria uma mudança de comportamento depois de editar o prompt?",
+          "answer": "No Spotlight, eu começaria pela versão do prompt e pelo modelo usados no turno. O assembler monta os blocos em ordem determinística. Isso ajuda a reproduzir a entrada e comparar a mudança em casos conhecidos. Para conversas longas, também verificaria que informações sobreviveram à compactação."
+        }
+      ]
+    },
+    {
+      "id": "ferramentas",
+      "title": "Ferramentas, orquestrador e agent harness",
+      "question": "O que são ferramenta, tool calling e agente?",
+      "concept": "Uma ferramenta é uma operação que a aplicação oferece, como buscar a última leitura de uma tag. Tool calling é a capacidade de o modelo pedir essa operação com argumentos definidos. Um agente usa o modelo para escolher o próximo passo, observar o resultado e continuar até concluir a tarefa ou atingir um limite.",
+      "label": "No código",
+      "connection": "O orquestrador implementa o loop explicitamente. O catálogo mapeia ferramentas para handlers e os projetores selecionam dados da API para o contexto. O fluxo v1 descrito pelo orquestrador é de leitura. A aprovação de escrita no outro laboratório é um cenário didático separado.",
+      "file": "spotlight_chat/core/orchestrator.py",
+      "line": 623,
+      "chapter": 17,
+      "terms": [
+        {
+          "name": "Schema e argumentos",
+          "meaning": "Schema é o contrato da ferramenta: seus campos, tipos e restrições. Os argumentos são os valores de uma chamada concreta. O backend verifica o contrato e se o usuário tem permissão para consultar o recurso."
+        },
+        {
+          "name": "Orquestrador",
+          "meaning": "É o código que coordena o turno: chama o modelo, recebe o pedido de ferramenta, aciona o serviço e entrega o resultado ao modelo. Um turno começa com a mensagem do usuário e pode envolver várias chamadas."
+        },
+        {
+          "name": "O orquestrador faz parte do harness?",
+          "meaning": "Sim, se usarmos agent harness para descrever o software que permite ao modelo trabalhar como agente. Orquestração é uma responsabilidade desse conjunto: conduzir a sequência de decisões de um turno. O nome harness abrange também como o modelo recebe contexto, quais ferramentas pode usar, quais limites se aplicam e como o estado é guardado. Essa fronteira varia entre projetos. Um único objeto pode coordenar várias dessas responsabilidades."
+        },
+        {
+          "name": "Reconhecendo a diferença no Spotlight",
+          "meaning": "Siga um turno em core/orchestrator.py, método run_turn. A decisão “o modelo pediu uma ferramenta; execute-a e volte ao modelo” é orquestração. Para isso funcionar, o código depende de um cliente de LLM, um catálogo de ferramentas, montagem de contexto, histórico e controle de cota. Ao explicar o harness você descreve como essas peças trabalham juntas. No repositório, a classe que conduz o turno se chama Orchestrator."
+        },
+        {
+          "name": "Por que também se fala em eval harness?",
+          "meaning": "Harness é um termo usado em mais de um contexto. O agent harness sustenta a execução do agente para atender uma solicitação. Já o eval harness prepara cenários, executa o sistema e mede o resultado. No Spotlight, eval/run_eval.py tem um EvalRunner. O mesmo turno pode ser exercitado pelo avaliador ou iniciado por um usuário."
+        }
+      ],
+      "steps": [
+        "A pessoa pede “Localize a tag da empilhadeira”. O agente pede uma busca pelo nome.",
+        "Se vierem dois resultados, o próximo passo útil é esclarecer qual empilhadeira. Com um ID confirmado, o sistema pode buscar a última leitura.",
+        "O modelo formula a resposta a partir da observação recebida. O orquestrador decide quando encerrar o ciclo."
+      ],
+      "questions": [
+        {
+          "question": "Quem realmente executa uma ferramenta?",
+          "answer": "O modelo solicita uma operação com argumentos. No Spotlight, o orquestrador encaminha o pedido ao registro de ferramentas. O backend executa o handler no contexto autorizado e devolve o resultado para o modelo formular a resposta."
+        },
+        {
+          "question": "Por que o agente pode precisar de mais de uma chamada?",
+          "answer": "Uma busca por nome pode encontrar várias entidades. É preciso resolver qual delas o usuário quis dizer antes de consultar a localização. O orquestrador aceita etapas sucessivas e limita as iterações para que o turno termine."
+        },
+        {
+          "question": "Orquestrador e agent harness são sinônimos?",
+          "answer": "Eu perguntaria qual é o escopo do termo. No Spotlight, chamo de orquestrador o código que conduz o turno. Uso harness para explicar o sistema de execução completo: como fornecemos contexto, limitamos as ferramentas, controlamos custo e preservamos o histórico."
+        }
+      ]
+    },
+    {
+      "id": "rag",
+      "title": "RAG e embeddings",
+      "question": "O que é RAG?",
+      "concept": "RAG significa Retrieval-Augmented Generation: geração com apoio de informações recuperadas. Pense em responder a uma dúvida com o manual aberto. Antes de pedir a resposta ao modelo, o backend procura a passagem que pode responder à pergunta. Depois envia a pergunta e a passagem juntas. O modelo usa o texto recebido naquela chamada para elaborar a resposta.",
+      "label": "Extensão didática",
+      "connection": "A consulta operacional do Spotlight é um exemplo de grounding por ferramenta. Um índice de manuais seria uma extensão. Filtre permissões ao recuperar documentos e avalie separadamente se o trecho correto chegou e se a resposta o utilizou.",
+      "file": "spotlight_chat/tools/projectors.py",
+      "line": 482,
+      "chapter": 17,
+      "terms": [
+        {
+          "name": "De onde vem o manual? Quem o coloca ali?",
+          "meaning": "Imagine que o fabricante já fornece leitor-A.pdf. Uma pessoa do suporte pode subir esse PDF em um bucket S3 da empresa. Outra possibilidade é o time já manter procedimentos numa wiki interna e a aplicação ter um conector autorizado para lê-los. Você escolhe quais fontes o produto pode consultar. Só precisa escrever um documento novo se o conhecimento que deseja disponibilizar ainda não estiver registrado. Neste exemplo, o manual é fictício; a aula não consulta um PDF real."
+        },
+        {
+          "name": "Antes da pergunta: como preparar os manuais?",
+          "meaning": "Imagine cem manuais. Separe cada um em trechos que façam sentido sozinhos (chunks) e registre modelo do equipamento, versão, seção e permissão de acesso. Um índice liga cada trecho a essas informações para que seja possível encontrá-lo depois. Quando o manual mudar, atualize os trechos da versão afetada. O modelo pode permanecer exatamente o mesmo."
+        },
+        {
+          "name": "Durante a pergunta: como achar a passagem certa?",
+          "meaning": "Imagine a pergunta “O leitor está piscando em laranja. O que significa?”. Uma busca textual pode encontrar “laranja”. Uma busca semântica também pode aproximar “luz piscando” de “indicador intermitente”. Para isso, uma opção é calcular um embedding, uma lista de números que representa características do texto, para a pergunta e para os trechos. Compare as representações e selecione passagens relevantes dentro do modelo, versão e escopo autorizados. RAG também pode usar busca textual ou combinar as duas."
+        },
+        {
+          "name": "O que chega ao modelo?",
+          "meaning": "A aplicação monta uma entrada com a pergunta e os trechos escolhidos, identificados pela fonte. Exemplo fictício: “Manual de demonstração, leitor A, seção 4: luz laranja intermitente indica tentativa de conexão”. O modelo tem evidência para explicar o significado da luz. Se o trecho nada diz sobre a causa da falha, a resposta deve preservar essa incerteza."
+        },
+        {
+          "name": "Como investigar uma resposta ruim?",
+          "meaning": "Confira primeiro o que foi recuperado. Se veio o manual do leitor B, investigue índice, filtro e ordenação. Se veio a seção correta do leitor A e o modelo inventou que a bateria acabou, investigue como a resposta usou a evidência. Texto parecido ajuda a encontrar candidatos; citar uma fonte só ajuda se a passagem realmente sustentar a conclusão."
+        }
+      ],
+      "steps": [
+        "Antes da conversa: o suporte adiciona um manual fictício ao repositório autorizado. Uma rotina lê o documento, organiza os trechos em um índice pesquisável e guarda uma referência à fonte.",
+        "Durante a conversa: um técnico pergunta sobre a luz laranja do leitor A. O chat já sabe em qual coleção pesquisar porque a equipe configurou essa fonte.",
+        "Recuperação: o backend seleciona a passagem da seção 4 do leitor A e preserva a referência.",
+        "Geração: a resposta pode dizer “Segundo a seção 4, o leitor está tentando se conectar. Esse indicador sozinho não identifica a causa”.",
+        "Comparação com o Spotlight: “onde está a tag 12 agora?” pede uma leitura operacional atual. O projeto usa uma ferramenta para consultar a API. Um índice de manuais seria uma extensão para outro tipo de pergunta."
+      ],
+      "questions": [
+        {
+          "question": "O Spotlight usa RAG para descobrir onde uma tag está?",
+          "answer": "O caminho que posso explicar no código consulta dados operacionais por uma ferramenta e fornece o resultado ao modelo. Para a última localização, essa consulta oferece o dado e seu horário. RAG documental seria outra aplicação: recuperar trechos do manual de um leitor para fundamentar uma orientação."
+        },
+        {
+          "question": "Como descobrir por que uma resposta sobre um manual saiu errada?",
+          "answer": "Eu guardaria a pergunta, os trechos recuperados e a resposta. Primeiro verificaria se o trecho correto entrou no contexto. Se entrou, avaliaria se o modelo interpretou a instrução corretamente e citou a versão adequada do manual."
+        },
+        {
+          "question": "Preciso criar os documentos do RAG? O modelo pesquisa na internet sozinho?",
+          "answer": "Posso usar documentos existentes, como manuais do fabricante ou artigos da equipe. Configuro a origem e as permissões. Quando chega uma pergunta, a aplicação busca nessa fonte e envia ao modelo os trechos relevantes. Pesquisa na web também é possível se o produto oferecer uma ferramenta para isso."
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "title": "Agent Skills · procedimentos reutilizáveis",
+      "question": "O que é uma skill de agente?",
+      "concept": "Uma skill é um procedimento reutilizável que ensina um agente a realizar uma tarefa. Pense no roteiro que um analista experiente deixaria para quem vai investigar uma tag sem sinal: o que verificar primeiro, quais evidências coletar e quando pedir ajuda.",
+      "label": "Extensão didática",
+      "connection": "O registro de tools do Spotlight fornece operações concretas. Uma skill poderia orientar como combiná-las. Esse exemplo de procedimento não é um artefato implantado do projeto.",
+      "file": "spotlight_chat/tools/registry.py",
+      "line": 123,
+      "chapter": 49,
+      "terms": [
+        {
+          "name": "SKILL.md",
+          "meaning": "No formato Agent Skills, esse arquivo descreve o nome, a finalidade e as instruções. A pasta também pode conter exemplos, referências e scripts. A descrição ajuda um ambiente compatível a identificar quando o procedimento se aplica."
+        },
+        {
+          "name": "Skill e ferramenta",
+          "meaning": "Uma instrução como “consulte a última observação” descreve uma etapa. A ferramenta que recebe o ID da tag e consulta a API executa essa etapa. Permissões e credenciais são verificadas pela integração."
+        }
+      ],
+      "steps": [
+        "Em uma extensão didática, o agente recebe “a tag sumiu” e seleciona um roteiro de diagnóstico.",
+        "Ele identifica a tag, consulta sua última leitura e compara o horário com o das outras tags do mesmo leitor.",
+        "Se várias pararam juntas, o roteiro orienta investigar o leitor. É uma hipótese sustentada pela comparação, ainda sujeita a confirmação."
+      ],
+      "questions": [
+        {
+          "question": "Qual a diferença entre uma skill e uma ferramenta?",
+          "answer": "Uma ferramenta oferece uma operação, como consultar uma tag. Uma skill descreve um procedimento: em que ordem investigar, que dados conferir e quando pedir esclarecimento. No Spotlight posso mostrar o registro das operações. Um roteiro reutilizável de diagnóstico seria uma extensão sobre essas operações."
+        },
+        {
+          "question": "O que colocaria numa skill para investigar uma tag sem sinal?",
+          "answer": "Eu registraria como identificar a tag, consultar o horário da última leitura e comparar outras tags do mesmo leitor. Incluiria o critério para encerrar: se a evidência for insuficiente, informar o que falta antes de atribuir a falha ao leitor."
+        }
+      ]
+    },
+    {
+      "id": "mcp",
+      "title": "MCP · conexão entre aplicações e ferramentas",
+      "question": "O que é MCP?",
+      "concept": "MCP significa Model Context Protocol. É um padrão de comunicação para uma aplicação de IA descobrir e usar recursos oferecidos por outro programa. Um contrato comum permite que assistentes compatíveis usem uma mesma integração.",
+      "label": "Extensão didática",
+      "connection": "O Spotlight usa um registro interno de ferramentas. Esse registro já demonstra a necessidade de contratos e handlers; expor funcionalidades para outro host via MCP exigiria implementar essa interface.",
+      "file": "spotlight_chat/tools/registry.py",
+      "line": 123,
+      "chapter": 17,
+      "terms": [
+        {
+          "name": "Host, cliente e servidor",
+          "meaning": "O host é a aplicação que o usuário abre. Um cliente MCP dentro dela estabelece a conexão. O servidor MCP anuncia o que oferece e atende aos pedidos. O servidor pode ser um processo local ou um serviço remoto."
+        },
+        {
+          "name": "Tools, resources e prompts",
+          "meaning": "Uma tool executa uma operação, como consultar uma tag. Um resource disponibiliza conteúdo para leitura, como um manual. Um prompt disponibiliza um modelo de instrução reutilizável. Cada servidor escolhe quais capacidades oferecer."
+        }
+      ],
+      "steps": [
+        "Imagine dois assistentes internos que precisam consultar tags. Um servidor MCP anuncia consultar_tag e o formato do ID.",
+        "Um assistente descobre a operação e envia o ID. O servidor valida o acesso, consulta a API e devolve os dados.",
+        "O catálogo interno do Spotlight é um ponto de comparação real; criar a conexão MCP seria trabalho adicional."
+      ],
+      "questions": [
+        {
+          "question": "Qual problema o MCP resolveria neste projeto?",
+          "answer": "Hoje o Spotlight liga as operações ao orquestrador por um registro interno em Python. Se outro assistente precisasse descobrir e usar essas operações, eu avaliaria expô-las por um servidor MCP. Esse seria o papel do protocolo na integração."
+        },
+        {
+          "question": "Publicar uma ferramenta via MCP já garante isolamento entre clientes?",
+          "answer": "A descoberta da ferramenta informa que a operação existe. Ao executá-la, a integração ainda precisa identificar o usuário e conferir se ele pode consultar aquela tag e aquele grupo. Eu preservaria no servidor a fronteira de autorização do produto."
+        }
+      ]
+    },
+    {
+      "id": "fine-tuning",
+      "title": "Fine-tuning · ajuste fino",
+      "question": "O que é fine-tuning?",
+      "concept": "Fine-tuning significa ajuste fino: continuar o treinamento de um modelo existente para adaptar seu comportamento a uma tarefa. Em um ajuste supervisionado, você fornece exemplos de entradas e respostas desejadas. O treinamento altera parâmetros para tornar esse padrão de resposta mais provável em entradas novas.",
+      "label": "Extensão didática",
+      "connection": "O repositório contém versionamento de prompt e avaliação. Isso fornece uma base de comparação; trocar o modelo ou editar o prompt não demonstra que ele foi treinado pela equipe. Para um saldo ou localização que muda continuamente, use uma fonte atualizada.",
+      "file": "spotlight_chat/eval/run_eval.py",
+      "line": 86,
+      "chapter": 37,
+      "terms": [
+        {
+          "name": "Linha de base",
+          "meaning": "É o desempenho da solução atual, por exemplo um modelo com instruções claras e alguns exemplos no prompt. Serve de referência para verificar se treinar outra versão traz ganho mensurável."
+        },
+        {
+          "name": "Treino, validação e teste",
+          "meaning": "Os exemplos de treino ensinam o comportamento. A validação ajuda a escolher entre ajustes. Os casos de teste ficam reservados para uma comparação final com dados que o modelo não usou nesse treinamento."
+        }
+      ],
+      "steps": [
+        "Imagine chamados rotulados pela equipe como falha de leitor, falha de tag ou dúvida de uso. Comece avaliando as previsões do modelo atual.",
+        "Se houver erros recorrentes e exemplos suficientes, treine uma versão com pares de chamado e categoria revisada.",
+        "Compare em chamados inéditos e por categoria. Para responder onde uma tag está hoje, continue consultando a API: esse dado muda a cada leitura."
+      ],
+      "questions": [
+        {
+          "question": "Como você decidiria se vale a pena ajustar um modelo?",
+          "answer": "Eu começaria com um comportamento observável e casos de avaliação. O Spotlight já tem um avaliador e prompts versionados. Se uma tarefa estável, como classificar chamados, continuasse falhando com instruções claras, eu compararia uma versão ajustada em exemplos com um conjunto de teste reservado."
+        },
+        {
+          "question": "Você usaria fine-tuning para ensinar a última posição de uma tag?",
+          "answer": "A posição muda a cada leitura. Eu consultaria a fonte operacional no momento da pergunta. Ajuste fino faria mais sentido para aprender um padrão estável de resposta ou classificação, e exigiria um trabalho de treinamento próprio."
+        }
+      ]
+    },
+    {
+      "id": "producao",
+      "title": "Turnos em produção: custo, limites e isolamento",
+      "question": "Por que uma mensagem no chat pode gerar várias chamadas pagas?",
+      "concept": "Um turno começa com uma mensagem da pessoa e pode alternar entre inferências e consultas a ferramentas. Mesmo uma única resposta na tela pode exigir duas ou mais chamadas ao modelo. Em produção, precisamos saber se o turno pode começar, quais dados ele pode acessar, quando deve parar e como contabilizar o que consumiu.",
+      "label": "No código",
+      "connection": "O orquestrador admite a requisição conforme cota, limita o ciclo e reconcilia custo no fechamento. O transporte define eventos token, tool, done e error. O backend revalida a identidade associada à sessão.",
+      "file": "spotlight_chat/core/orchestrator.py",
+      "line": 278,
+      "chapter": 17,
+      "terms": [
+        {
+          "name": "Antes do turno: quem está pedindo e qual o orçamento?",
+          "meaning": "No Spotlight, o backend confere a identidade da sessão e solicita admissão à cota. Uma reserva considera o custo previsto para iniciar o turno. Se o orçamento bloquear a execução, o sistema pode avisar o usuário antes de fazer a chamada ao provedor."
+        },
+        {
+          "name": "Durante o turno: por que limitar iterações?",
+          "meaning": "O modelo pode pedir outra ferramenta mesmo depois de uma consulta. Repetir o ciclo consome tempo e tokens; cada chamada tem seu próprio contexto de entrada e saída. O limite de iterações ajuda a conter buscas sem fim. As ferramentas devem continuar respeitando o grupo autorizado em cada etapa."
+        },
+        {
+          "name": "Ao terminar: o que medir?",
+          "meaning": "Compare chamadas por turno, uso de tokens, duração das ferramentas e custo por organização. Duas respostas com o mesmo tamanho visível podem ter custos diferentes se uma precisou consultar e reenviar mais contexto. No Spotlight, a finalização registra o consumo e reconcilia a reserva."
+        },
+        {
+          "name": "Qual é a relação com streaming?",
+          "meaning": "Streaming é uma escolha de entrega. Numa resposta gerada aos poucos, ele permite medir o tempo até o primeiro texto visível. Esse tempo pode melhorar a experiência mesmo quando o turno completo continua demorado. Ele não reduz por si só o número de inferências ou seu custo. Para investigar lentidão, separe espera pelo provedor, execução de ferramenta e tempo total."
+        }
+      ],
+      "steps": [
+        "Imagine que “Onde está a tag da empilhadeira?” exige resolver o nome e consultar a última observação.",
+        "Uma primeira chamada interpreta a pergunta e solicita a busca. A aplicação executa a ferramenta no escopo autorizado; a próxima chamada recebe o resultado para decidir como continuar.",
+        "Se o modelo continuar pedindo buscas, o limite do turno contém o trabalho. Ao finalizar, compare o custo registrado com a reserva inicial."
+      ],
+      "questions": [
+        {
+          "question": "O chat ficou mais rápido para começar a responder, mas a fatura subiu. Como investigaria?",
+          "answer": "Tempo até o primeiro texto e custo do turno medem coisas diferentes. Eu compararia o número de chamadas ao modelo, tokens de entrada e saída e uso de ferramentas em turnos semelhantes. Mostrar texto mais cedo não elimina as etapas que o agente executa depois."
+        },
+        {
+          "question": "Como explicar o controle de custo de um turno?",
+          "answer": "O orquestrador verifica a cota e reserva orçamento antes da chamada. Ao finalizar o turno, registra o consumo e reconcilia a reserva. Assim é possível decidir se uma chamada pode começar e depois contabilizar o trabalho realizado."
+        }
+      ]
+    },
+    {
+      "id": "evals",
+      "title": "Evals e regressão",
+      "question": "O que é uma eval?",
+      "concept": "Eval é uma avaliação repetível do comportamento de um sistema de IA. Você define uma situação, os dados disponíveis e o que seria uma boa decisão. Depois roda o sistema e compara o que aconteceu com esses critérios. A redação pode variar sem mudar a qualidade da decisão.",
+      "label": "No código",
+      "connection": "EvalCase registra fixture de tenant, ferramentas obrigatórias e proibidas, argumentos e termos esperados ou indevidos. O avaliador e os testes de integração deixam rastrear se a falha veio da seleção da tool ou da resposta.",
+      "file": "spotlight_chat/eval/run_eval.py",
+      "line": 86,
+      "chapter": 37,
+      "terms": [
+        {
+          "name": "Fixture e mock",
+          "meaning": "Fixture é um conjunto de dados preparado para o teste. Mock é uma peça substituta com comportamento combinado. Você pode simular a API para devolver sempre duas tags e observar se o agente lida com a ambiguidade."
+        },
+        {
+          "name": "Regressão e métricas",
+          "meaning": "Uma regressão acontece quando uma mudança piora um comportamento antes correto. Conte acertos por cenário e avalie erros graves separadamente. Uma média alta pode esconder vazamento entre organizações ou uma resposta de sucesso sem evidência."
+        }
+      ],
+      "steps": [
+        "Caso: há duas tags chamadas “Portão”. A expectativa é pedir identificação adicional antes de afirmar a localização.",
+        "Registre a ferramenta escolhida, os argumentos e a resposta final. Dizer “encontrei” por si só não satisfaz o critério.",
+        "Repita o caso ao trocar prompt ou modelo e compare versões. Um modelo simulado permite testar o fluxo; a qualidade do provedor exige também execuções com o modelo real."
+      ],
+      "questions": [
+        {
+          "question": "Como testar uma resposta cuja redação pode variar?",
+          "answer": "No Spotlight, um EvalCase descreve quais ferramentas devem aparecer, quais são proibidas, os argumentos esperados e critérios para o texto. Isso permite conferir a decisão tomada. Para uma pergunta sobre localização, eu verificaria a entidade consultada e se a conclusão tem apoio na evidência."
+        },
+        {
+          "question": "Se um teste com modelo simulado passou, o que isso demonstra?",
+          "answer": "Demonstra que a aplicação reagiu corretamente à sequência simulada, por exemplo encaminhando os argumentos ao handler. Para saber se um novo modelo escolhe a ferramenta apropriada, eu repetiria os cenários com esse modelo e compararia os resultados."
+        }
+      ]
+    },
+    {
+      "id": "sdd",
+      "title": "SDD e agentes de código",
+      "question": "O que é SDD no desenvolvimento com IA?",
+      "concept": "SDD significa Spec-Driven Development, ou desenvolvimento orientado por especificação. Antes de pedir uma implementação ao agente, a equipe descreve o comportamento desejado de forma que outra pessoa consiga verificá-lo. Essa especificação acompanha o código e pode ser revisada quando o produto muda.",
+      "label": "Evidência de projeto",
+      "connection": "O repositório contém PRD, arquitetura, plano e testes de turno. Esses artefatos permitem estudar rastreabilidade entre requisito e implementação, sem presumir como cada linha foi produzida.",
+      "file": "docs/PRD.md",
+      "line": 1,
+      "chapter": 18,
+      "terms": [
+        {
+          "name": "Critério de aceite",
+          "meaning": "É uma condição observável para considerar a mudança pronta. “Melhorar a localização” é vago; “quando houver leitura, mostrar local e horário; quando faltar leitura, informar a ausência” permite escrever testes."
+        },
+        {
+          "name": "Spec, prompt e revisão",
+          "meaning": "A spec registra o acordo sobre o produto. Um prompt pode pedir ao agente uma etapa desse trabalho. Na revisão, a equipe verifica o código, os testes e o comportamento contra a spec antes de aceitar a mudança."
+        }
+      ],
+      "steps": [
+        "Escreva dois casos: usuário autorizado consulta uma tag com leitura; usuário de outro grupo tenta a mesma consulta.",
+        "Peça implementação e testes ligados a esses casos. Confira também a resposta quando a tag nunca foi observada.",
+        "Se mudar a regra de visibilidade, atualize o requisito e os testes correspondentes. Isso preserva a razão da decisão para o próximo desenvolvedor."
+      ],
+      "questions": [
+        {
+          "question": "Como você explicaria desenvolvimento orientado por especificação com um exemplo?",
+          "answer": "Parto de um comportamento que outra pessoa consegue verificar. Para uma consulta de tag, descrevo o grupo autorizado, a informação que deve voltar e o que mostrar quando não há observação. No Spotlight há PRD, arquitetura e testes que permitem confrontar requisitos com implementação."
+        },
+        {
+          "question": "O que você revisa quando um agente de código entrega a mudança?",
+          "answer": "Eu sigo cada critério até o código e os testes. Além da consulta bem-sucedida, verificaria se um usuário de outro grupo consegue obter dados e se a resposta inventa uma localização quando falta leitura. A revisão termina quando consigo explicar o comportamento e suas limitações."
+        }
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "n": 1,
+      "title": "Como se apresentar"
+    },
+    {
+      "n": 2,
+      "title": "Frontend: o navegador"
+    },
+    {
+      "n": 3,
+      "title": "JavaScript, eventos e binding"
+    },
+    {
+      "n": 4,
+      "title": "Angular e React"
+    },
+    {
+      "n": 5,
+      "title": "Hooks React com exemplos reais"
+    },
+    {
+      "n": 6,
+      "title": "Bundlers e performance"
+    },
+    {
+      "n": 7,
+      "title": "Python backend"
+    },
+    {
+      "n": 8,
+      "title": "PostgreSQL"
+    },
+    {
+      "n": 9,
+      "title": "Filas e mensageria"
+    },
+    {
+      "n": 10,
+      "title": "Idempotência, retry e concorrência"
+    },
+    {
+      "n": 11,
+      "title": "Saga em e-commerce"
+    },
+    {
+      "n": 12,
+      "title": "Redis e múltiplos pods"
+    },
+    {
+      "n": 13,
+      "title": "API com milhares de requisições"
+    },
+    {
+      "n": 14,
+      "title": "Kubernetes e KEDA"
+    },
+    {
+      "n": 15,
+      "title": "Azure DevOps e produção"
+    },
+    {
+      "n": 16,
+      "title": "Observabilidade e troubleshooting"
+    },
+    {
+      "n": 17,
+      "title": "LLMs, tool calling, agentes e evals"
+    },
+    {
+      "n": 18,
+      "title": "SDD — Spec-Driven Development com IA"
+    },
+    {
+      "n": 19,
+      "title": "Perguntas prováveis"
+    },
+    {
+      "n": 20,
+      "title": "Checklist para se vender"
+    },
+    {
+      "n": 21,
+      "title": "Plano de revisão"
+    },
+    {
+      "n": 22,
+      "title": "Resposta final de apresentação"
+    },
+    {
+      "n": 23,
+      "title": "O que diferencia um desenvolvedor sênior"
+    },
+    {
+      "n": 24,
+      "title": "Frontend: conceitos que podem cair"
+    },
+    {
+      "n": 25,
+      "title": "Backend Python: aprofundamento"
+    },
+    {
+      "n": 26,
+      "title": "PostgreSQL: perguntas de nível sênior"
+    },
+    {
+      "n": 27,
+      "title": "Mensageria: detalhes obrigatórios"
+    },
+    {
+      "n": 28,
+      "title": "Saga completa com falhas"
+    },
+    {
+      "n": 29,
+      "title": "Redis em produção"
+    },
+    {
+      "n": 30,
+      "title": "KEDA e autoscaling em profundidade"
+    },
+    {
+      "n": 31,
+      "title": "Azure DevOps e produção"
+    },
+    {
+      "n": 32,
+      "title": "Banco de perguntas — frontend"
+    },
+    {
+      "n": 33,
+      "title": "Banco de perguntas — Python e APIs"
+    },
+    {
+      "n": 34,
+      "title": "Banco de perguntas — banco e distribuídos"
+    },
+    {
+      "n": 35,
+      "title": "Banco de perguntas — arquitetura e Saga"
+    },
+    {
+      "n": 36,
+      "title": "Banco de perguntas — produção e DevOps"
+    },
+    {
+      "n": 37,
+      "title": "Banco de perguntas — IA e SDD"
+    },
+    {
+      "n": 38,
+      "title": "Resposta final de apresentação"
+    },
+    {
+      "n": 39,
+      "title": "Novas vagas-alvo: VAAS — mapa de competências"
+    },
+    {
+      "n": 40,
+      "title": "React em nível sênior: como pensar a arquitetura"
+    },
+    {
+      "n": 41,
+      "title": "Interfaces para agentes de IA"
+    },
+    {
+      "n": 42,
+      "title": "Dados em tempo real, reconexão e concorrência"
+    },
+    {
+      "n": 43,
+      "title": "Design system, Radix, Tailwind e acessibilidade"
+    },
+    {
+      "n": 44,
+      "title": "Performance real de frontend"
+    },
+    {
+      "n": 45,
+      "title": "Formulários, validação e segurança no frontend"
+    },
+    {
+      "n": 46,
+      "title": "Testes que as vagas esperam"
+    },
+    {
+      "n": 47,
+      "title": "Feature-Sliced Design e arquitetura de frontend"
+    },
+    {
+      "n": 48,
+      "title": "Internacionalização"
+    },
+    {
+      "n": 49,
+      "title": "Quality gates, CI e colaboração com agentes de código"
+    },
+    {
+      "n": 50,
+      "title": "Banco de perguntas — React e TypeScript"
+    },
+    {
+      "n": 51,
+      "title": "Banco de perguntas — dados em tempo real e IA"
+    },
+    {
+      "n": 52,
+      "title": "Banco de perguntas — senioridade e arquitetura frontend"
+    },
+    {
+      "n": 53,
+      "title": "Plano de estudo prioritário para as vagas VAAS"
+    },
+    {
+      "n": 54,
+      "title": "Como conectar suas experiências às vagas"
+    },
+    {
+      "n": 55,
+      "title": "Fontes das vagas-alvo"
+    },
+    {
+      "n": 56,
+      "title": "React versus Angular: comparação para entrevistas"
+    },
+    {
+      "n": 57,
+      "title": "Laboratório executável: React Frontend Interview Lab"
+    },
+    {
+      "n": 58,
+      "title": "Bundler, publicação e performance no laboratório"
+    },
+    {
+      "n": 59,
+      "title": "Guia teórico dentro da aplicação"
+    },
+    {
+      "n": 60,
+      "title": "Estrutura de estudo por tópico no laboratório"
+    },
+    {
+      "n": 61,
+      "title": "Laboratório DevTools dentro de cada tópico"
+    },
+    {
+      "n": 62,
+      "title": "Hooks Lab: um hook por exercício"
+    },
+    {
+      "n": 63,
+      "title": "Subexemplos separados para todos os tópicos"
+    },
+    {
+      "n": 64,
+      "title": "Definição essencial: o que é um Hook?"
+    },
+    {
+      "n": 65,
+      "title": "Hook, runtime do React e ciclo de vida Angular"
+    }
+  ]
+}
